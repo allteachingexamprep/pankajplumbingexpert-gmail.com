@@ -2,362 +2,876 @@
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
-    <title>प्रमुख सरकारी योजनाएँ, मिशन एवं तकनीकी बिंदु (संपूर्ण 81 योजनाएँ) | TEAM ANURAG</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#0b2545">
+    <title>पूर्वांचल पाइपकेयर | MNC & MSME सर्टिफाइड प्लंबिंग सर्विस, अयोध्या</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        @page {
-            size: A4;
-            margin: 8.5mm;
-            @top-center {
-                content: "TEAM ANURAG — GOVT SCHEMES & MISSIONS SUMMARY (81 SCHEMES) | @TeachingexamGKGSNotes";
-                font-size: 7.5pt;
-                font-family: 'Nirmala UI', 'Poppins', sans-serif;
-                color: #0f4c5c;
-                border-bottom: 1px solid #d4af37;
-                width: 100%;
-            }
-            @bottom-center {
-                content: "Telegram: https://t.me/TeachingexamGKGSNotes | TEAM ANURAG — Page " counter(page);
-                font-size: 7.5pt;
-                font-family: 'Nirmala UI', 'Poppins', sans-serif;
-                color: #1e293b;
-                border-top: 1px solid #d4af37;
-                width: 100%;
-            }
+        :root {
+            --navy: #0b2545;
+            --blue: #134074;
+            --sky: #00a8e8;
+            --orange: #ff6b00;
+            --orange-glow: rgba(255, 107, 0, 0.35);
+            --green: #16a34a;
+            --wa: #25D366;
+            --gold: #f59e0b;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
         }
+
         * {
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Nirmala UI', 'Mangal', Arial, sans-serif;
-            font-size: 9.75pt;
-            line-height: 1.24;
-            color: #0f172a;
             margin: 0;
-            padding: 6px;
-            background: #ffffff;
-            border: 3px double #0f4c5c;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            scroll-behavior: smooth;
         }
-        .watermark {
-            position: fixed;
-            top: 42%;
-            left: 14%;
-            transform: rotate(-32deg);
-            font-size: 72pt;
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            padding-bottom: 90px;
+            user-select: none;
+        }
+
+        input, select, textarea { user-select: text; }
+
+        /* टॉप टिकर */
+        .ticker-wrap {
+            background: linear-gradient(90deg, #071930, #134074, #071930);
+            color: #fff;
+            overflow: hidden;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 26s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* नेविगेशन */
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(11, 37, 69, 0.08);
+        }
+
+        .nav-inner {
+            max-width: 1150px;
+            margin: auto;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--orange);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            background: #fff;
+        }
+
+        .brand-title h1 {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.1;
+        }
+
+        .brand-title small {
+            font-size: 0.72rem;
+            color: var(--green);
+            font-weight: 700;
+            display: block;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover { color: var(--orange); }
+
+        .pulse-call {
+            background: var(--orange);
+            color: white;
+            padding: 9px 16px;
+            border-radius: 10px;
+            text-decoration: none;
             font-weight: 800;
-            color: rgba(15, 76, 92, 0.045);
-            z-index: -1000;
-            pointer-events: none;
+            font-size: 0.88rem;
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.6); }
+            70% { box-shadow: 0 0 0 12px rgba(255, 107, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+        }
+
+        /* हीरो सेक्शन */
+        .hero {
+            background: radial-gradient(circle at top right, #1b4965, #0b2545 75%);
+            color: white;
+            padding: 45px 18px 65px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .mnc-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #7dd3fc;
+            margin-bottom: 14px;
+        }
+
+        .hero h2 {
+            font-size: 2.15rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .hero h2 span { color: #38bdf8; }
+
+        .hero p {
+            font-size: 1rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .offer-banner {
+            background: linear-gradient(90deg, #fef3c7, #fde68a);
+            color: #78350f;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+            border-left: 5px solid var(--orange);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            padding: 13px 22px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.96rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.25s;
+        }
+
+        .btn-main:hover { transform: translateY(-3px); }
+        .btn-orange { background: var(--orange); color: white; box-shadow: 0 6px 18px rgba(255,107,0,0.4); }
+        .btn-whatsapp { background: var(--wa); color: white; box-shadow: 0 6px 18px rgba(37,211,102,0.35); }
+
+        /* प्रोफ़ाइल कार्ड (पंकज की असली फोटो के साथ) */
+        .pro-card {
+            background: rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .pro-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+        }
+
+        .pro-photo {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #38bdf8;
+            background: #134074;
+        }
+
+        .pro-list {
+            list-style: none;
+            font-size: 0.88rem;
+        }
+
+        .pro-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e2e8f0;
+        }
+
+        /* MNC बैज */
+        .credentials-wrap {
+            max-width: 1150px;
+            margin: -35px auto 35px;
+            padding: 0 18px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cred-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .cred-card {
+            background: white;
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+            border-top: 4px solid var(--sky);
+        }
+
+        .cred-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 9px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .cred-card h3 { font-size: 1.02rem; color: var(--navy); margin-bottom: 4px; }
+        .cred-card p { font-size: 0.82rem; color: var(--muted); }
+
+        /* सर्टिफिकेट वेरिफिकेशन गैलरी */
+        .section {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 18px;
+        }
+
+        .sec-head {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .sec-head h2 { font-size: 1.7rem; font-weight: 900; color: var(--navy); }
+        .sec-head p { font-size: 0.92rem; color: var(--muted); }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .cert-box img {
+            width: 100%;
+            height: 210px;
+            object-fit: contain;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: transform 0.25s;
+        }
+
+        .cert-box img:hover { transform: scale(1.03); }
+
+        .cert-box h4 { color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
+        .cert-box span { font-size: 0.8rem; color: var(--green); font-weight: 700; }
+
+        /* Urban Company स्टाइल सर्विस कार्ड + कार्ट */
+        .cat-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .cat-btn {
+            background: white;
+            border: 1.5px solid #cbd5e1;
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .cat-btn.active {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+
+        .uc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 16px;
+        }
+
+        .uc-card {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .uc-rating { font-size: 0.78rem; font-weight: 800; color: var(--green); margin-bottom: 3px; }
+        .uc-info h4 { font-size: 1.02rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+        .uc-price { font-size: 1.05rem; font-weight: 900; color: var(--navy); }
+        .uc-price del { font-size: 0.82rem; color: #94a3b8; font-weight: 500; margin-left: 5px; }
+        .uc-desc { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+        .add-btn {
+            background: #eff6ff;
+            color: var(--blue);
+            border: 1.5px solid var(--blue);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
             white-space: nowrap;
         }
-        .header-banner {
-            text-align: center;
-            border: 1.5px solid #0f4c5c;
-            background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%);
-            padding: 5px 8px;
-            margin-bottom: 6px;
-            border-radius: 4px;
+
+        .add-btn.added {
+            background: var(--green);
+            color: white;
+            border-color: var(--green);
         }
-        .header-banner h1 {
-            margin: 0;
-            font-size: 13pt;
-            color: #0f4c5c;
+
+        .cart-panel {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            margin-top: 24px;
+            border: 2px solid var(--sky);
+            box-shadow: 0 10px 30px rgba(0, 168, 232, 0.12);
         }
-        .header-banner p {
-            margin: 2px 0 0 0;
-            font-size: 8.5pt;
-            color: #1e293b;
-            font-weight: bold;
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
         }
-        .header-banner a {
-            color: #0f4c5c;
-            text-decoration: none;
+
+        .cart-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 0.92rem; }
+
+        /* बुकिंग फॉर्म व संपर्क */
+        .book-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
         }
-        .sec-head {
-            background: #0f4c5c;
-            color: #ffffff;
-            padding: 3px 8px;
-            font-size: 9.75pt;
-            font-weight: bold;
-            margin: 5px 0 4px 0;
-            border-radius: 3px;
-            column-span: all;
+
+        .box-white {
+            background: white;
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.06);
         }
-        .sec-head.slate {
-            background: #1e3a5f;
-        }
-        .sec-head.teal {
-            background: #115e59;
-        }
-        .sec-head.indigo {
-            background: #312e81;
-        }
-        .grid-container {
-            column-count: 2;
-            column-gap: 10px;
-            column-rule: 1px dashed #94a3b8;
-        }
-        ul.bullet-list {
-            margin: 0 0 5px 0;
-            padding-left: 13px;
-        }
-        ul.bullet-list li {
-            break-inside: avoid;
-            margin-bottom: 2.5px;
-            padding: 1.5px 4px;
-            background: #f8fafc;
-            border-bottom: 1px dotted #cbd5e1;
-            font-size: 9.75pt;
-        }
-        .q-no {
-            color: #0f4c5c;
-            font-weight: bold;
-        }
-        .ans {
-            background-color: #dcfce7;
-            color: #14532d;
-            font-weight: bold;
-            padding: 0 3px;
-            border-radius: 2px;
-        }
-        .trap {
-            color: #991b1b;
-            font-weight: bold;
-        }
-        .rev-section {
-            page-break-before: always;
-            page-break-after: avoid;
-            border: 2px solid #0f4c5c;
-            padding: 5px 6px;
-            background: #f1f5f9;
-            margin-top: 0;
-        }
-        .rev-section h2 {
-            margin: 0 0 4px 0;
-            text-align: center;
-            color: #0f4c5c;
-            font-size: 11pt;
-            border-bottom: 1.5px solid #0f4c5c;
-            padding-bottom: 2px;
-        }
-        table {
+
+        .f-group { margin-bottom: 12px; }
+        .f-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+        .f-group input {
             width: 100%;
-            border-collapse: collapse;
-            font-size: 9pt;
-            line-height: 1.15;
-            background: #ffffff;
-            margin-bottom: 4px;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
         }
-        th, td {
-            border: 1px solid #64748b;
-            padding: 2px 4px;
-            text-align: left;
-            vertical-align: top;
+
+        .wa-submit {
+            width: 100%;
+            background: var(--wa);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
         }
-        th {
-            background: #0f4c5c;
-            color: #ffffff;
-            font-size: 9pt;
+
+        /* इमेज ज़ूम मोडल */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
-        tr:nth-child(even) {
-            background: #f0f9ff;
+
+        .modal img {
+            max-width: 95%;
+            max-height: 85vh;
+            border-radius: 12px;
+            border: 3px solid white;
         }
-        .footer-note {
+
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
+            z-index: 999;
+        }
+
+        .bottom-bar a {
+            flex: 1;
+            padding: 14px 8px;
             text-align: center;
-            font-size: 8.2pt;
-            color: #334155;
-            margin-top: 3px;
-            font-weight: bold;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.96rem;
+            color: white;
+        }
+
+        @media (max-width: 820px) {
+            .hero-grid, .book-grid { grid-template-columns: 1fr; }
+            .nav-menu { display: none; }
+            .hero h2 { font-size: 1.65rem; }
         }
     </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
-<div class="watermark">TEAM ANURAG</div>
-
-<div class="header-banner">
-    <h1>प्रमुख सरकारी योजनाएँ, मिशन एवं तकनीकी बिंदु (संपूर्ण 81 योजनाएँ) : फास्ट रिवीजन समरी</h1>
-    <p>संकलन: TEAM ANURAG | टेलीग्राम: <a href="https://t.me/TeachingexamGKGSNotes">@TeachingexamGKGSNotes (https://t.me/TeachingexamGKGSNotes)</a></p>
-    <p style="font-size: 8.5pt; color: #334155; margin-top: 2px;">कोचिंग नोट्स (डीप टील व स्लेट-मिंट थीम | 9.75pt बुलेट, 2-कॉलम लेआउट व 9pt एक-पृष्ठीय रिवीजन) | एक भी योजना या तकनीकी तथ्य स्किप नहीं</p>
-</div>
-
-<div class="grid-container">
-
-    <!-- SECTION 1: AGRICULTURE, ANIMAL HUSBANDRY & RURAL DEVELOPMENT (1-21) -->
-    <div class="sec-head slate">🌾 खण्ड-1 : कृषि, पशुपालन एवं ग्रामीण विकास योजनाएँ (21 योजनाएँ/पहल)</div>
-    <ul class="bullet-list">
-        <li><span class="q-no">1.</span> <strong>PM-KISAN</strong> (24 फर. 2019, गोरखपुर; 100% केंद्रीय क्षेत्रक; प्रभावी 1 दिस. 2018): — <span class="ans">₹6,000/वर्ष (₹2,000 की 3 किस्तें, हर 4 माह पर DBT); जून 2019 से 2 हेक्टेयर सीमा हटाई गई; आयकरदाता/संस्थागत भूमिधारक/₹10,000+ पेंशनभोगी अपात्र</span>।</li>
-        <li><span class="q-no">2.</span> <strong>PMFBY</strong> (18 फर. 2016, सीहोर MP; NAIS/MNAIS का स्थान): — <span class="ans">प्रीमियम दर: खरीफ 2%, रबी 1.5%, वाणिज्यिक/बागवानी 5%; केंद्र-राज्य 50:50 (पूर्वोत्तर 90:10); 2020 से स्वैच्छिक; कटाई के 14 दिन बाद तक स्थानीय क्षति कवर</span>।</li>
-        <li><span class="q-no">3.</span> <strong>e-NAM</strong> (14 अप्रैल 2016; कृषि मंत्रालय; SFAC द्वारा संचालित): — <span class="ans">एकीकृत APMC मंडियों हेतु ऑनलाइन ट्रेडिंग; ATIF से हार्डवेयर/सॉफ्टवेयर हेतु ₹75 लाख तक सहायता</span>।</li>
-        <li><span class="q-no">4.</span> <strong>PM-KUSUM</strong> (मार्च 2019; MNRE): — <span class="ans">घटक-A (बंजर भूमि पर 500 kW–2 MW सौर संयंत्र), घटक-B (स्टैंडअलोन पंप 7.5 HP तक), घटक-C (ग्रिड पंप/फीडर सौरीकरण); 34,800 MW लक्ष्य; UP बजट 2025–26 में ₹509 करोड़ संदर्भ</span>।</li>
-        <li><span class="q-no">5.</span> <strong>PKVY</strong> (2015; NMSA घटक): — <span class="ans">रसायन-मुक्त जैविक खेती; 20 हेक्टेयर क्लस्टर (न्यूनतम 20 किसान, प्रति किसान अधिकतम 2 हेक्टेयर); 3 वर्ष में ₹31,500/हेक्टेयर (₹15,000 DBT); PGS-India प्रमाणीकरण</span>।</li>
-        <li><span class="q-no">6.</span> <strong>NMNF</strong> (नवंबर 2024; स्वतंत्र केंद्र प्रायोजित मिशन): — <span class="ans">देशी गाय आधारित प्राकृतिक खेती; 2025–26 तक ₹2,481 करोड़ (केंद्र ₹1,584 Cr, राज्य ₹897 Cr); 1 करोड़ किसान व 7.5 लाख हेक्टेयर लक्ष्य; 10,000 BRC, 2,000 मॉडल फार्म व 30,000 कृषि सखी</span>।</li>
-        <li><span class="q-no">7.</span> <strong>PDMC — पर ड्रॉप मोर क्रॉप</strong> (2015–16; अब RKVY के अंतर्गत): — <span class="ans">ड्रिप व स्प्रिंकलर सिंचाई सब्सिडी: लघु/सीमांत 55%, अन्य 45%; केंद्र-राज्य 60:40 (पूर्वोत्तर/हिमालयी 90:10); NABARD में ₹10,000 करोड़ का MIF</span>।</li>
-        <li><span class="q-no">8.</span> <strong>NHM / MIDH</strong> (NHM 2005–06; अप्रैल 2014 से MIDH में समाहित): — <span class="ans">फल, सब्जी, मसाले व फूल; केंद्र-राज्य 60:40 (पूर्वोत्तर/हिमालयी 90:10, UT 100% केंद्र); NHB व कोकोनट बोर्ड समन्वित</span>।</li>
-        <li><span class="q-no">9.</span> <strong>PMKSY</strong> (मई 2017, पूर्व नाम SAMPADA; MoFPI): — <span class="ans">100% केंद्रीय क्षेत्रक योजना (राज्य वित्तपोषण विकल्प गलत); मेगा फूड पार्क, कोल्ड चेन, एग्रो-प्रोसेसिंग क्लस्टर; 2021–26 हेतु ₹4,600 करोड़</span>। <span class="trap">[ट्रैप: PMKSY केंद्रीय क्षेत्रक (100% केंद्र) है।]</span></li>
-        <li><span class="q-no">10.</span> <strong>राष्ट्रीय गोकुल मिशन</strong> (दिसंबर 2014; मत्स्यपालन, पशुपालन व डेयरी मंत्रालय): — <span class="ans">NAIP, सेक्स-सॉर्टेड सीमेन, IVF, गौचिप/महिषचिप; गोकुल ग्राम (60% दुधारू, 40% अनुत्पादक); कामधेनु केंद्र (इटारसी MP व नेल्लोर AP)</span>।</li>
-        <li><span class="q-no">11.</span> <strong>RKVY / RKVY-RAFTAAR</strong> (अगस्त 2007; 2017–18 में पुनर्गठित): — <span class="ans">केंद्र-राज्य 60:40 (90:10 पूर्वोत्तर/हिमालयी); कृषि स्टार्टअप को प्री-सीड ₹5 लाख व सीड स्टेज पर ₹25 लाख तक अनुदान</span>।</li>
-        <li><span class="q-no">12.</span> <strong>NAIP</strong> (जुलाई 2006; ICAR, विश्व बैंक सहायता): — <span class="ans">4 घटक (ICAR परिवर्तन, मूल्य श्रृंखला अनुसंधान, ग्रामीण आजीविका, बुनियादी/रणनीतिक अनुसंधान); कंसोर्टियम मॉडल</span>।</li>
-        <li><span class="q-no">13.</span> <strong>किसान कॉल सेंटर — KCC</strong> (21 जनवरी 2004): — <span class="ans">टोल-फ्री 1800-180-1551 (सुबह 6 से रात 10 बजे, 7 दिन, 22 भाषाएँ); 3-स्तरीय सहायता; mKisan व KKMS से जुड़ा</span>।</li>
-        <li><span class="q-no">14.</span> <strong>DAY-NRLM</strong> (जून 2011; पूर्व SGSY; नवंबर 2015 में DAY-NRLM): — <span class="ans">महिला SHG को ₹20,000–₹30,000 रिवॉल्विंग फंड व CIF; इथियोपिया ने मॉडल अपनाने का निर्णय लिया; MKSP, SVEP व लखपति दीदी संबद्ध</span>।</li>
-        <li><span class="q-no">15.</span> <strong>लखपति दीदी योजना</strong> (15 अगस्त 2023; ग्रामीण विकास मंत्रालय): — <span class="ans">SHG महिला की वार्षिक घरेलू आय कम-से-कम ₹1 लाख+ (न्यूनतम 4 चक्रों में ₹10,000+/माह औसत); लक्ष्य 2 करोड़ से बढ़कर 3 करोड़; नमो ड्रोन दीदी (15,000 महिला SHGs) संबद्ध</span>।</li>
-        <li><span class="q-no">16.</span> <strong>भारत निर्माण कार्यक्रम</strong> (16 दिसंबर 2005): — <span class="ans">6 घटक: सिंचाई (1 Cr हेक्टेयर), ग्रामीण सड़क (PMGSY), आवास, पेयजल, विद्युतीकरण, दूरसंचार; NEP 2020 से संबंध नहीं</span>।</li>
-        <li><span class="q-no">17.</span> <strong>सामुदायिक विकास कार्यक्रम — CDP</strong> (2 अक्टूबर 1952, फोर्ड फाउंडेशन सहयोग): — <span class="ans">55 परियोजना क्षेत्रों से शुरू; 2 अक्टू. 1953 को NES; जनवरी 1957 बलवंत राय मेहता समिति; 2 अक्टू. 1959 नागौर से पंचायती राज</span>।</li>
-        <li><span class="q-no">18.</span> <strong>DPAP</strong> (1973–74; ग्रामीण विकास मंत्रालय): — <span class="ans">1995 में हनुमंत राव समिति के बाद वाटरशेड आधार; 2009–10 में DDP व IWDP के साथ मिलकर IWMP बना</span>।</li>
-        <li><span class="q-no">19.</span> <strong>काम के बदले अनाज कार्यक्रम</strong> (अप्रैल 1977; पुनर्गठित नवंबर 2004): — <span class="ans">अक्टूबर 1980 में NREP; 14 नवं. 2004 में 150 जिलों में NFFWP (100% केंद्र प्रायोजित); फर. 2006 में MGNREGA में विलय</span>।</li>
-        <li><span class="q-no">20.</span> <strong>TRYSEM</strong> (15 अगस्त 1979; IRDP घटक): — <span class="ans">18–35 वर्ष BPL ग्रामीण युवा; 50% SC/ST, 40% महिला, 3% दिव्यांग कोटा; 1 अप्रैल 1999 को SGSY में विलय</span>।</li>
-        <li><span class="q-no">21.</span> <strong>अधिक अन्न उपजाओ, इटावा पायलट एवं सेवाग्राम</strong> (1936–1948): — <span class="ans">सेवाग्राम (1936, वर्धा — महात्मा गाँधी), अधिक अन्न उपजाओ (1942–43), इटावा पायलट (1948, महेवा ब्लॉक — अल्बर्ट मेयर; CDP का आधार)</span>।</li>
-    </ul>
-
-    <!-- SECTION 2: URBAN DEVELOPMENT, HOUSING & INFRASTRUCTURE (22-26) -->
-    <div class="sec-head teal">🏙️ खण्ड-2 : शहरी विकास, आवास एवं बुनियादी ढाँचा (5 योजनाएँ/पहल)</div>
-    <ul class="bullet-list">
-        <li><span class="q-no">22.</span> <strong>JNNURM</strong> (3 दिसंबर 2005; 7-वर्षीय मिशन, विस्तार 2014 तक): — <span class="ans">4 उप-मिशन: UIG, BSUP, UIDSSMT, IHSDP; 63/65 शहर; 2015 में AMRUT व PMAY-U ने स्थान लिया</span>।</li>
-        <li><span class="q-no">23.</span> <strong>NUHHP</strong> (दिसंबर 2007; आवासन व शहरी कार्य मंत्रालय): — <span class="ans">सरकार 'प्रदाता' नहीं 'सुगमकर्ता' व PPP मॉडल; EWS/LIG हेतु 10–15% भूमि या 20–25% FAR; क्रम: JNNURM (2005) &rarr; NUHHP (2007) &rarr; AMRUT (2015) &rarr; JJM (2019)</span>।</li>
-        <li><span class="q-no">24.</span> <strong>AMRUT</strong> (25 जून 2015; 500 शहर): — <span class="ans">जल आपूर्ति, सीवरेज/सेप्टेज, जल निकासी, गैर-मोटर परिवहन, पार्क; AMRUT 2.0 (1 अक्टू. 2021, ₹2.99 लाख करोड़, 2021–26 — 4,800+ कस्बों को जल-सुरक्षित बनाना व पेय जल सर्वेक्षण)</span>।</li>
-        <li><span class="q-no">25.</span> <strong>स्मार्ट सिटीज़ मिशन</strong> (25 जून 2015; 100 शहर): — <span class="ans">3 स्तंभ: रहने की योग्यता (Liveability), आर्थिक क्षमता (Economic Ability) व स्थिरता (Sustainability); SPV (50:50 राज्य-ULB), ₹500 Cr/शहर, ICCC</span>।</li>
-        <li><span class="q-no">26.</span> <strong>NAKSHA व DILRMP</strong> (NAKSHA फर. 2025 पायलट रायसेन MP से; DILRMP 2008 NLRMP से, 2016 नामकरण): — <span class="ans">26 राज्य व 3 UT के 152 ULBs; Survey of India व NICSI; ULPIN (14 अंकों की भू-आधार ID) व निर्णायक स्वामित्व (Conclusive Titling)</span>।</li>
-    </ul>
-
-    <!-- SECTION 3: EDUCATION, SKILL & EMPLOYMENT (27-35) -->
-    <div class="sec-head slate">🎓 खण्ड-3 : शिक्षा, कौशल विकास एवं रोज़गार योजनाएँ (9 योजनाएँ/पहल)</div>
-    <ul class="bullet-list">
-        <li><span class="q-no">27.</span> <strong>NEP 2020</strong> (29 जुलाई 2020; कस्तूरीरंगन समिति; MHRD का नाम शिक्षा मंत्रालय): — <span class="ans">ढाँचा: 5+3+3+4 (10+2 के स्थान पर; आयु 3–18); कक्षा 5 तक मातृभाषा; 2030 तक 100% स्कूली GER, 2035 तक 50% उच्च शिक्षा GER, GDP का 6% व्यय लक्ष्य; PARAKH, ABC व HECI</span>।</li>
-        <li><span class="q-no">28.</span> <strong>ULLAS</strong> (2022–2027; शिक्षा मंत्रालय): — <span class="ans">15+ आयु के निरक्षर वयस्क; 5 घटक (FLN, जीवन कौशल, व्यावसायिक, बुनियादी, सतत शिक्षा); ₹1,037.90 Cr (केंद्र ₹700 Cr, राज्य ₹337.90 Cr); 5 वर्ष में 5 करोड़ लक्ष्य; 'जन-जन साक्षर', FLNAT परीक्षा</span>।</li>
-        <li><span class="q-no">29.</span> <strong>DIKSHA</strong> (5 सितंबर 2017; शिक्षा मंत्रालय/NCERT): — <span class="ans">'वन नेशन, वन डिजिटल प्लेटफॉर्म'; QR ई-पाठ्यपुस्तक, 36+ भाषाएँ, NISHTHA, ISL/ऑडियो/टॉकिंग बुक्स; ओपन-सोर्स 'सनबर्ड' (Sunbird) आर्किटेक्चर</span>।</li>
-        <li><span class="q-no">30.</span> <strong>PM SHRI</strong> (7 सितंबर 2022; 2022–23 से 2026–27): — <span class="ans">14,500+ विद्यालय मॉडल स्कूल; ₹27,360 Cr (केंद्र ₹18,128 Cr, 60:40); चैलेंज मोड (ब्लॉक से अधिकतम 2 स्कूल: 1 प्राथमिक + 1 माध्यमिक/उच्च माध्यमिक); SQAF मूल्यांकन</span>।</li>
-        <li><span class="q-no">31.</span> <strong>KGBV</strong> (जुलाई 2004; अब समग्र शिक्षा में विलय): — <span class="ans">EBBs में बालिकाओं हेतु आवासीय विद्यालय; 75% SC/ST/OBC/अल्पसंख्यक व 25% BPL बालिकाएँ; 2018–19 से कक्षा 6 से 12 तक विस्तार</span>।</li>
-        <li><span class="q-no">32.</span> <strong>PMKVY</strong> (15 जुलाई 2015; MSDE / NSDC; 100% केंद्रीय क्षेत्रक): — <span class="ans">STT (150–600 घंटे), RPL, विशेष परियोजनाएँ; PMKVY 4.0 (2022–26) में OJT, SIDH व उद्योग 4.0 (AI, कोडिंग, ड्रोन, 3D प्रिंटिंग, ग्रीन एनर्जी)</span>।</li>
-        <li><span class="q-no">33.</span> <strong>SANKALP योजना</strong> (19 जनवरी 2018; MSDE, विश्व बैंक ऋण): — <span class="ans">₹4,455 करोड़; 4 परिणाम क्षेत्र (संस्थागत/DSC सुदृढ़ीकरण, गुणवत्ता, समावेशन, PPP); समानांतर STRIVE योजना</span>।</li>
-        <li><span class="q-no">34.</span> <strong>ABRY</strong> (1 अक्टूबर 2020; श्रम एवं रोज़गार मंत्रालय / EPFO): — <span class="ans">₹15,000 से कम मासिक वेतन वाले नए कर्मचारी (या मार्च–सित. 2020 में नौकरी खोने वाले); 1,000 तक कर्मचारी पर 24% PF सब्सिडी (12%+12%), 1,000 से अधिक पर 12% कर्मचारी अंश</span>।</li>
-        <li><span class="q-no">35.</span> <strong>ई-श्रम पोर्टल</strong> (26 अगस्त 2021; श्रम एवं रोज़गार मंत्रालय): — <span class="ans">16–59 वर्ष के असंगठित श्रमिक (NDUW); 12 अंकों का UAN कार्ड; PMSBY दुर्घटना बीमा (₹2 लाख मृत्यु/स्थायी विकलांगता, ₹1 लाख आंशिक); NCS, ASEEM, उद्यम व 12+ योजनाओं से एकीकृत</span>।</li>
-    </ul>
-
-    <!-- SECTION 4: WOMEN, CHILD & HEALTH (36-44) -->
-    <div class="sec-head green">🏥 खण्ड-4 : महिला, बाल विकास एवं स्वास्थ्य योजनाएँ (9 योजनाएँ/पहल)</div>
-    <ul class="bullet-list">
-        <li><span class="q-no">36.</span> <strong>मिशन शक्ति</strong> (1 अप्रैल 2022; महिला एवं बाल विकास मंत्रालय): — <span class="ans">'संबल' (OSC, हेल्पलाइन 181, BBBP, नारी अदालत — 100% केंद्र पोषित) व 'सामर्थ्य' (शक्ति सदन [उज्ज्वला+स्वाधार], सखी निवास, पालना, PMMVY, सशक्तिकरण हब — 60:40)</span>।</li>
-        <li><span class="q-no">37.</span> <strong>PMSMA</strong> (9 जून 2016; स्वास्थ्य मंत्रालय): — <span class="ans">हर माह की 9 तारीख को दूसरी/तीसरी तिमाही की गर्भवती महिलाओं को निःशुल्क ANC; e-PMSMA में अतिरिक्त 3 दिन; 'I Pledge for 9'</span>।</li>
-        <li><span class="q-no">38.</span> <strong>ICDS / सक्षम आँगनवाड़ी व पोषण 2.0</strong> (2 अक्टूबर 1975): — <span class="ans">लाभार्थी: 0–6 वर्ष बच्चे, गर्भवती/धात्री माताएँ व 11–14 वर्ष स्कूल न जाने वाली किशोरियाँ (70+ वरिष्ठ नागरिक शामिल नहीं); 300 दिन पूरक पोषण (माता को 600 kcal व 18–20g प्रोटीन/दिन); 6 सेवाएँ</span>।</li>
-        <li><span class="q-no">39.</span> <strong>MAA कार्यक्रम</strong> (5 अगस्त 2016; स्वास्थ्य मंत्रालय / NHM): — <span class="ans">1 घंटे के भीतर स्तनपान, 6 माह तक केवल स्तनपान व 2 वर्ष तक पूरक आहार सहित स्तनपान; आशा को ₹100 प्रोत्साहन</span>।</li>
-        <li><span class="q-no">40.</span> <strong>LaQshya पहल</strong> (11 दिसंबर 2017; स्वास्थ्य मंत्रालय): — <span class="ans">लेबर रूम व मैटरनिटी OT गुणवत्ता; NQAS पर 70%+ अंक पर 'लक्ष्य प्रमाणित'; मेडिकल कॉलेज, जिला व FRU-CHC अस्पताल</span>।</li>
-        <li><span class="q-no">41.</span> <strong>SUMAN पहल</strong> (10 अक्टूबर 2019; स्वास्थ्य मंत्रालय): — <span class="ans">गर्भवती, प्रसव के 6 माह बाद तक माता व बीमार नवजात; 4+ ANC, निःशुल्क दवा/IFA, निःशुल्क सी-सेक्शन, निःशुल्क परिवहन; जीरो टॉलरेंस</span>।</li>
-        <li><span class="q-no">42.</span> <strong>PMMVY व MCP कार्ड</strong> (1 जनवरी 2017; NFSA धारा 4): — <span class="ans">PMMVY 2.0 में पहली जीवित संतान पर ₹5,000 (₹3,000+₹2,000) व दूसरी संतान बालिका होने पर ₹6,000; MCP कार्ड अनिवार्य; नियमित सरकारी/PSU कर्मचारी अपात्र</span>।</li>
-        <li><span class="q-no">43.</span> <strong>NFSA, 2013</strong> (5 जुलाई 2013 प्रभावी; 10 सितंबर 2013 राजपत्र): — <span class="ans">75% ग्रामीण व 50% शहरी आबादी (~81.35 करोड़); PHH को 5 kg/व्यक्ति/माह व AAY को 35 kg/परिवार/माह (जन. 2024 से 5 वर्ष निःशुल्क); 18+ वरिष्ठतम महिला राशन कार्ड मुखिया</span>।</li>
-        <li><span class="q-no">44.</span> <strong>राष्ट्रीय परिवार नियोजन कार्यक्रम</strong> (1952): — <span class="ans">भारत 1952 में शुरू करने वाला विश्व का पहला देश (1956 गलत); बाद में परिवार कल्याण कार्यक्रम; मिशन परिवार विकास (2016 — TFR &ge;3 वाले 7 राज्यों के 146 जिले)</span>।</li>
-    </ul>
-
-    <!-- SECTION 5: FINANCIAL INCLUSION, INDUSTRY & ENTREPRENEURSHIP (45-56) -->
-    <div class="sec-head indigo">💼 खण्ड-5 : वित्तीय समावेशन, उद्योग एवं उद्यमिता (12 योजनाएँ/पहल)</div>
-    <ul class="bullet-list">
-        <li><span class="q-no">45.</span> <strong>PMJDY</strong> (28 अगस्त 2014; 'मेरा खाता, भाग्य विधाता'): — <span class="ans">जीरो बैलेंस BSBD खाता, RuPay कार्ड; 2018 संशोधन से दुर्घटना बीमा ₹1 लाख से ₹2 लाख व ओवरड्राफ्ट ₹5,000 से ₹10,000 (18–65 वर्ष); 'हर परिवार' के स्थान पर 'हर वयस्क'</span>।</li>
-        <li><span class="q-no">46.</span> <strong>PMMY / MUDRA</strong> (8 अप्रैल 2015; 'फंडिंग द अनफंडेड'): — <span class="ans">गैर-कॉर्पोरेट, गैर-कृषि सूक्ष्म/लघु उद्यम; शिशु (₹50,000 तक), किशोर (₹50,000–₹5 लाख), तरुण (₹5–₹10 लाख), तरुण प्लस (₹10–₹20 लाख — बजट 2024–25); पुनर्वित्त मॉडल, जमानत-मुक्त; ~68%+ महिला लाभार्थी</span>।</li>
-        <li><span class="q-no">47.</span> <strong>APY</strong> (9 मई 2015, कोलकाता; PFRDA): — <span class="ans">18–40 वर्ष आयु; 1 अक्टू. 2022 से आयकरदाता अपात्र; 60 वर्ष बाद ₹1,000–₹5,000/माह गारंटीकृत आजीवन पेंशन; जीवनसाथी/नामिनी प्रावधान</span>।</li>
-        <li><span class="q-no">48.</span> <strong>Start-up India</strong> (16 जनवरी 2016 — राष्ट्रीय स्टार्टअप दिवस; DPIIT): — <span class="ans">निगमन के 10 वर्ष तक, टर्नओवर ₹100 करोड़ तक; 10 में से किन्हीं 3 वर्षों हेतु आयकर छूट (धारा 80-IAC), पेटेंट शुल्क 80% व ट्रेडमार्क 50% छूट; FFS (₹10,000 Cr, SIDBI) व SISFS (₹945 Cr)</span>।</li>
-        <li><span class="q-no">49.</span> <strong>PMVVY</strong> (4 मई 2017; LIC; नए नामांकन 31 मार्च 2023 तक): — <span class="ans">60+ वर्ष वरिष्ठ नागरिक; अधिकतम ₹15 लाख निवेश, 10 वर्ष अवधि, ~7.40–8% रिटर्न; क्रम: PMJDY (2014) &rarr; APY/MUDRA (2015) &rarr; Start-up (2016) &rarr; PMVVY (2017)</span>।</li>
-        <li><span class="q-no">50.</span> <strong>स्वावलम्बिनी</strong> (फरवरी 2025; MSDE + नीति आयोग WEP): — <span class="ans">उच्च शिक्षण संस्थानों की छात्राओं हेतु; पूर्वोत्तर (असम, मेघालय, मिजोरम) से शुरू; NIESBUD व IIE गुवाहाटी द्वारा 2-दिवसीय EAP व 40-घंटे EDP, 6 माह मेंटरशिप</span>।</li>
-        <li><span class="q-no">51.</span> <strong>Make in India</strong> (25 सितंबर 2014; DPIIT): — <span class="ans">4 स्तंभ (नई प्रक्रियाएँ, बुनियादी ढाँचा, नए क्षेत्र [25/27], नई मानसिकता); विनिर्माण वृद्धि 12–14%, GDP में 25% हिस्सा व 10 Cr रोजगार लक्ष्य; PLI योजना (14 क्षेत्र, ₹1.97 लाख Cr)</span>।</li>
-        <li><span class="q-no">52.</span> <strong>GeM</strong> (9 अगस्त 2016; वाणिज्य मंत्रालय): — <span class="ans">पारदर्शिता, दक्षता, समावेशन; GFR 2017 नियम 149 से केंद्रीय खरीद अनिवार्य; Womaniya, स्टार्टअप रनवे व सरस कलेक्शन</span>।</li>
-        <li><span class="q-no">53.</span> <strong>निर्यात बंधु योजना</strong> (अक्टूबर 2011; DGFT): — <span class="ans">पहली पीढ़ी के निर्यातकों को मेंटरिंग; IIFT के साथ 'निर्यात बंधु @ योर डेस्कटॉप'; क्रम: निर्यात बंधु (2011) &rarr; PMKVY (2015) &rarr; GeM (2016) &rarr; ई-सत्यापन (2021)</span>।</li>
-        <li><span class="q-no">54.</span> <strong>ई-सत्यापन योजना</strong> (13 दिसंबर 2021; CBDT, आयकर धारा 135A): — <span class="ans">AIS वित्तीय डेटा व ITR विसंगतियों का फेसलेस डिजिटल सत्यापन; ITR-U सुधार विकल्प</span>।</li>
-        <li><span class="q-no">55.</span> <strong>नवीन PSE नीति 2021</strong> (4 फरवरी 2021; DIPAM): — <span class="ans">4 रणनीतिक क्षेत्र (परमाणु/अंतरिक्ष/रक्षा; परिवहन/दूरसंचार; बिजली/पेट्रोलियम/कोयला/खनिज; बैंकिंग/बीमा/वित्तीय सेवाएँ) — न्यूनतम सरकारी उपस्थिति; गैर-रणनीतिक का निजीकरण/बंद</span>।</li>
-        <li><span class="q-no">56.</span> <strong>कॉर्पोरेट मित्र पहल</strong>: — <span class="ans">टियर-2 व टियर-3 शहरों में MSMEs को किफायती GST, आयकर, बहीखाता व अनुपालन सहायता; ICAI, ICSI, ICMAI प्रशिक्षण</span>।</li>
-    </ul>
-
-    <!-- SECTION 6: ENVIRONMENT, WATER & SANITATION (57-65) -->
-    <div class="sec-head teal">🌿 खण्ड-6 : पर्यावरण, जल एवं स्वच्छता मिशन (9 योजनाएँ/पहल)</div>
-    <ul class="bullet-list">
-        <li><span class="q-no">57.</span> <strong>जल जीवन मिशन — JJM</strong> (15 अगस्त 2019; जल शक्ति मंत्रालय): — <span class="ans">FHTC से न्यूनतम 55 LPCD पेयजल; 50:50 (90:10 हिमालयी/पूर्वोत्तर, 100% UT); गोवा पहला हर घर जल राज्य, बुरहानपुर पहला जिला; 'पानी समिति' (50% महिला)</span>।</li>
-        <li><span class="q-no">58.</span> <strong>स्वच्छ भारत अभियान — SBM</strong> (2 अक्टूबर 2014; SBM-G व SBM-U): — <span class="ans">चरण-I ODF (₹12,000 शौचालय); SBM-G 2.0 ODF Plus (SLWM, प्लास्टिक, ग्रे-वाटर); SBM-U 2.0 (1 अक्टू. 2021 — कचरा-मुक्त शहर व डंपसाइट बायो-रेमेडिएशन)</span>।</li>
-        <li><span class="q-no">59.</span> <strong>नमामि गंगे कार्यक्रम</strong> (जून 2014; ₹20,000 Cr प्रारंभिक; NMCG): — <span class="ans">8 स्तंभ (STP, नदी तल सफाई, रिवर फ्रंट, जैव विविधता, वनीकरण, जन-जागरूकता, औद्योगिक अपशिष्ट निगरानी, गंगा ग्राम); राष्ट्रीय गंगा परिषद (अध्यक्ष: PM); UN शीर्ष 10 में शामिल</span>।</li>
-        <li><span class="q-no">60.</span> <strong>GOBARdhan योजना</strong> (30 अप्रैल 2018, करनाल हरियाणा; SBM-G): — <span class="ans">गोबर/कृषि अवशेष से बायोगैस, CBG व जैविक खाद; बजट 2023–24 में 500 नए वेस्ट-टू-वेल्थ संयंत्र</span>।</li>
-        <li><span class="q-no">61.</span> <strong>मिशन LiFE</strong> (COP26 2021 प्रस्ताव; 20 अक्टूबर 2022 केवड़िया लॉन्च): — <span class="ans">'प्रो-प्लैनेट पीपल' (P3), सर्कुलर इकोनॉमी; 7 श्रेणियाँ (75 LiFE Actions: ऊर्जा, जल, सिंगल-यूज प्लास्टिक, सतत खाद्य, कचरा, स्वस्थ जीवनशैली, ई-कचरा)</span>।</li>
-        <li><span class="q-no">62.</span> <strong>हरित भारत मिशन — GIM</strong> (फरवरी 2014; NAPCC 2008 के 8 मिशनों में से एक): — <span class="ans">50 लाख हेक्टेयर में वन/वृक्ष आवरण वृद्धि व 50 लाख में गुणवत्ता सुधार (कुल 1 Cr हेक्टेयर); अतिरिक्त 50–60 Mt CO2 सिंक व 30 लाख वन-आश्रित परिवार; 60:40 (90:10)</span>।</li>
-        <li><span class="q-no">63.</span> <strong>PRANA पोर्टल व NCAP</strong> (NCAP जन. 2019; PRANA 7 सित. 2021): — <span class="ans">PRANA: Portal for Regulation of Air-pollution in Non-Attainment Cities; NCAP संशोधित लक्ष्य: 130+ शहरों में 2017–18 की तुलना में 2025–26 तक PM10 में 40% कमी (CPCB निगरानी)</span>।</li>
-        <li><span class="q-no">64.</span> <strong>रिवर सिटीज़ एलायंस — RCA</strong> (25 नवंबर 2021; NMCG + NIUA): — <span class="ans">145+ शहर; नेटवर्किंग, क्षमता निर्माण व तकनीकी सहायता; COP28 (2023) में ग्लोबल रिवर सिटीज़ एलायंस (GRCA)</span>।</li>
-        <li><span class="q-no">65.</span> <strong>ग्रीन क्रेडिट प्रोग्राम — GCP</strong> (13 अक्टूबर 2023; EPA 1986; प्रशासक: ICFRE देहरादून): — <span class="ans">स्वैच्छिक बाजार तंत्र; 8 क्षेत्र (वृक्षारोपण पायलट, जल, सतत कृषि, अपशिष्ट, वायु, मैंग्रोव, इको-मार्क, सतत भवन)</span>।</li>
-    </ul>
-
-    <!-- SECTION 7: UTTAR PRADESH SPECIAL SCHEMES (66-74) -->
-    <div class="sec-head slate">🕌 खण्ड-7 : उत्तर प्रदेश विशेष योजनाएँ एवं पहल (9 योजनाएँ/पहल)</div>
-    <ul class="bullet-list">
-        <li><span class="q-no">66.</span> <strong>ज़ीरो पावर्टी अभियान — UP</strong> (2 अक्टूबर 2024): — <span class="ans">~57,700 ग्राम पंचायतों से 10–25 सर्वाधिक निर्धन परिवारों की पहचान; न्यूनतम ₹1.25 लाख वार्षिक आय लक्ष्य; UP बजट 2025–26 में ₹250 करोड़</span>।</li>
-        <li><span class="q-no">67.</span> <strong>ऑपरेशन कायाकल्प — UP</strong> (2019; बेसिक शिक्षा विभाग): — <span class="ans">परिषदीय प्राथमिक/उच्च प्राथमिक विद्यालयों हेतु 19 मूलभूत मापदंड (पेयजल, शौचालय, दिव्यांग शौचालय, हैंडवॉशिंग, टाइलीकरण, ब्लैक/ग्रीनबोर्ड, रसोई, बिजली, फर्नीचर, चारदीवारी); 15वां वित्त/मनरेगा/DMF/CSR</span>।</li>
-        <li><span class="q-no">68.</span> <strong>UP AGREES व AI PRAGYA</strong> (9 मई 2025; विश्व बैंक सहयोग): — <span class="ans">UP AGREES: ~₹4,000 करोड़ (विश्व बैंक ऋण ~₹2,737 Cr), 6 वर्ष, पूर्वी UP के 21 व बुंदेलखंड के 7 = 28 जिले; AI PRAGYA: 10 लाख नागरिकों/युवाओं को AI प्रशिक्षण</span>।</li>
-        <li><span class="q-no">69.</span> <strong>किसान मित्र योजना — UP</strong> (18 जून 2001; कृषि विभाग): — <span class="ans">प्रत्येक ग्राम पंचायत में स्थानीय कृषि-प्रशिक्षित किसान मित्र (प्रसार कार्यकर्ता व प्रदर्शन कार्य)</span>।</li>
-        <li><span class="q-no">70.</span> <strong>निवेश मित्र व निवेश सारथी पोर्टल</strong> (इन्वेस्ट UP): — <span class="ans">निवेश मित्र: 40+ विभागों की 450+ सेवाएँ (निवेश मित्र 3.0 में AI चैटबॉट व ऑटो-रिन्यूअल); निवेश सारथी: उद्यमी संबंध प्रबंधन, MoU, ग्राउंड-ब्रेकिंग ट्रैकिंग व शिकायत निवारण</span>।</li>
-        <li><span class="q-no">71.</span> <strong>कोशवाणी पोर्टल — UP</strong> (वित्त विभाग, UP; NIC विकसित): — <span class="ans">दैनिक राजस्व प्राप्तियाँ, विभागवार बजट व्यय, बिल भुगतान, पेंशन व कोषागार खातों का रीयल-टाइम विवरण</span>।</li>
-        <li><span class="q-no">72.</span> <strong>रानी लक्ष्मीबाई महिला एवं बाल सम्मान कोष</strong> (6 फरवरी 2015; महिला कल्याण विभाग): — <span class="ans">जघन्य हिंसा/अपराध पीड़ितों को ₹1 लाख से ₹10 लाख क्षतिपूर्ति, निःशुल्क चिकित्सा व बच्चों की शिक्षा/पुनर्वास; UP बजट 2025–26 में ₹50 करोड़</span>।</li>
-        <li><span class="q-no">73.</span> <strong>UP खाद्य प्रसंस्करण उद्योग नीति 2022</strong> (फर. 2023 से लागू, 5-वर्षीय): — <span class="ans">नई इकाई पर 35% (अधिकतम ₹5 Cr) व विस्तार/आधुनिकीकरण पर 35% (अधिकतम ₹1 Cr) अनुदान; 75 KVA सौर संयंत्र पर 50% (महिला उद्यमी 90%) सब्सिडी; भू-उपयोग व स्टाम्प छूट; बजट 2025–26 में ₹300 Cr</span>।</li>
-        <li><span class="q-no">74.</span> <strong>UPSOCA</strong> (2014; मुख्यालय: लखनऊ; कृषि विभाग): — <span class="ans">NPOP मानकों के अनुसार जैविक प्रमाणीकरण व 'इंडिया ऑर्गेनिक' प्रमाणपत्र; APEDA मान्यता प्राप्त</span>।</li>
-    </ul>
-
-    <!-- SECTION 8: CULTURE, SCIENCE, DIGITAL & OTHER NATIONAL INITIATIVES (75-81) -->
-    <div class="sec-head indigo">🔬 खण्ड-8 : संस्कृति, विज्ञान, डिजिटल एवं अन्य राष्ट्रीय पहल (7 योजनाएँ/पहल)</div>
-    <ul class="bullet-list">
-        <li><span class="q-no">75.</span> <strong>आदि कर्मयोगी</strong> (जून 2025; जनजातीय कार्य मंत्रालय; बीटा संस्करण): — <span class="ans">मिशन कर्मयोगी से प्रेरित; जनजातीय क्षेत्रों में अंतिम मील तक डिलीवरी; PM-JANMAN व DAJGUA क्रियान्वयन; 20 लाख+ जनजातीय नेताओं/कर्मियों का नेटवर्क</span>।</li>
-        <li><span class="q-no">76.</span> <strong>समुद्रयान व डीप ओशन मिशन</strong> (2021 मंजूरी; MoES; ₹4,077 Cr, 5 वर्ष): — <span class="ans">स्वदेशी पनडुब्बी मत्स्य-6000 (टाइटेनियम, 2.1m व्यास, 3 वैज्ञानिक, 6,000m गहराई); NIOT (चेन्नई) + ISRO; सफल होने पर भारत 6वाँ देश</span>।</li>
-        <li><span class="q-no">77.</span> <strong>'एक देश, एक धड़कन' पहल</strong> (मई 2025; संस्कृति मंत्रालय): — <span class="ans">40+ ऐतिहासिक स्मारकों/संग्रहालयों को तिरंगे की रोशनी से प्रकाशित कर नायकों व सशस्त्र बलों को सम्मान</span>।</li>
-        <li><span class="q-no">78.</span> <strong>BHASHINI</strong> (जुलाई 2022; MeitY): — <span class="ans">8वीं अनुसूची की 22 भाषाओं में वॉयस-टू-वॉयस, स्पीच-टू-टेक्स्ट व अनुवाद; UPI 123Pay, ई-कोर्ट, PM-किसान; त्रिपुरा बहुभाषी शासन MoU वाला पूर्वोत्तर का पहला राज्य</span>।</li>
-        <li><span class="q-no">79.</span> <strong>राष्ट्रीय पांडुलिपि मिशन — NMM</strong> (फरवरी 2003; संस्कृति मंत्रालय; नोडल: IGNCA [1985]): — <span class="ans">'भविष्य के लिए अतीत का संरक्षण'; MRC व MCC केंद्र; 'कृति सम्पदा' राष्ट्रीय डेटाबेस</span>।</li>
-        <li><span class="q-no">80.</span> <strong>NMMA</strong> (19 मार्च 2007; संस्कृति मंत्रालय / ASI): — <span class="ans">संरक्षित/असंरक्षित स्मारकों व पुरातन वस्तुओं का राष्ट्रीय रजिस्टर व तस्करी रोकथाम; क्रम: NGMA (1954) &rarr; IGNCA (1985) &rarr; NMM (2003) &rarr; NMMA (2007)</span>।</li>
-        <li><span class="q-no">81.</span> <strong>'निर्भय चेतना' पहल</strong>: — <span class="ans">ग्राम पंचायतों व स्थानीय समुदायों में महिला/बालिका सुरक्षा, सम्मान व कानूनी अधिकारों हेतु जन-जागरूकता</span>।</li>
-    </ul>
-
-</div>
-
-<!-- SINGLE-PAGE FAST REVISION CAPSULE (SIZE 9pt, ONE PAGE ONLY) -->
-<div class="rev-section">
-    <h2>⚡ 20-मिनट सुपरफास्ट रिवीजन कैप्सूल (संपूर्ण 81 योजनाएँ एवं कालानुक्रम — एक पृष्ठ पर)</h2>
-    <table>
-        <tr>
-            <th style="width: 17%;">खण्ड</th>
-            <th style="width: 49%;">प्रमुख योजनाएँ, वर्ष, मंत्रालय व मानक (High-Yield Facts)</th>
-            <th style="width: 34%;">परीक्षा ट्रैप व कन्फ्यूजन सुधार (Trap-Buster)</th>
-        </tr>
-        <tr>
-            <td><strong>1. कृषि, ग्रामीण व शहरी विकास</strong></td>
-            <td>
-                • <strong>कृषि/पशुपालन:</strong> PM-KISAN (24 फर. 2019, ₹6,000/वर्ष); PMFBY (18 फर. 2016 — 2% खरीफ, 1.5% रबी, 5% बागवानी); e-NAM (14 अप्रैल 2016, SFAC); PM-KUSUM (मार्च 2019 — घटक A/B/C, 34,800 MW); PKVY (2015 — 20 हेक्टेयर क्लस्टर, ₹31,500/हे. 3 वर्ष); NMNF (नवं. 2024 — ₹2,481 Cr, 1 Cr किसान); PDMC (2015–16 — 55%/45% सब्सिडी, MIF ₹10,000 Cr); NHM/MIDH (2005–06/2014); PMKSY (मई 2017); गोकुल मिशन (दिस. 2014 — कामधेनु इटारसी व नेल्लोर); RKVY (अग. 2007; पुनर्गठित 2017–18); NAIP (जुलाई 2006); KCC (21 जन. 2004 — 1800-180-1551)।<br>
-                • <strong>ग्रामीण/शहरी:</strong> DAY-NRLM (जून 2011); लखपति दीदी (15 अग. 2023 — ₹1 लाख+ वार्षिक आय); भारत निर्माण (16 दिस. 2005 — 6 घटक); CDP (2 अक्टू. 1952 &rarr; NES 1953 &rarr; पंचायती राज 2 अक्टू. 1959); DPAP (1973–74); काम के बदले अनाज (अप्रैल 1977; NFFWP 14 नवं. 2004); TRYSEM (15 अग. 1979); सेवाग्राम (1936), अधिक अन्न उपजाओ (1942–43), इटावा पायलट (1948); JNNURM (3 दिस. 2005); NUHHP (दिस. 2007); AMRUT (25 जून 2015; AMRUT 2.0 1 अक्टू. 2021); स्मार्ट सिटी (25 जून 2015 — 3 स्तंभ); NAKSHA (फर. 2025 रायसेन MP) व DILRMP (2008/2016 — ULPIN 14 अंक)।
-            </td>
-            <td>
-                • <strong>PMKSY:</strong> 100% केंद्रीय क्षेत्रक है (राज्य वित्तपोषण गलत)।<br>
-                • <strong>भारत निर्माण:</strong> ग्रामीण अवसंरचना (NEP 2020 से संबंध नहीं)।<br>
-                • <strong>स्मार्ट सिटी स्तंभ:</strong> Liveability, Economic Ability व Sustainability।<br>
-                • <strong>कालक्रम:</strong> JNNURM (2005) &rarr; NUHHP (2007) &rarr; AMRUT (2015) &rarr; JJM (2019)।
-            </td>
-        </tr>
-        <tr>
-            <td><strong>2. शिक्षा, कौशल, महिला व स्वास्थ्य</strong></td>
-            <td>
-                • <strong>शिक्षा/कौशल/रोज़गार:</strong> NEP 2020 (29 जुलाई 2020 — 5+3+3+4, GDP 6% व्यय, 2030/2035 GER); ULLAS (2022–27 — 15+ आयु, 5 करोड़ लक्ष्य, FLNAT); DIKSHA (5 सित. 2017 — सनबर्ड); PM SHRI (7 सित. 2022 — 14,500+ स्कूल, 2022–27); KGBV (जुलाई 2004 — 75% SC/ST/OBC/अल्पसंख्यक, 25% BPL; कक्षा 6–12); PMKVY (15 जुलाई 2015 — NSDC, PMKVY 4.0); SANKALP (19 जन. 2018 — ₹4,455 Cr); ABRY (1 अक्टू. 2020 — EPFO, &lt;₹15,000 वेतन); ई-श्रम (26 अग. 2021 — 16–59 वर्ष, 12 अंक UAN, PMSBY ₹2L/₹1L)।<br>
-                • <strong>महिला/स्वास्थ्य:</strong> मिशन शक्ति (1 अप्रैल 2022 — संबल व सामर्थ्य); PMSMA (9 जून 2016 — हर माह 9 तारीख); ICDS (2 अक्टू. 1975 — 300 दिन पूरक पोषण, 600 kcal व 18–20g प्रोटीन); MAA (5 अग. 2016 — स्तनपान); LaQshya (11 दिस. 2017 — 70%+ NQAS); SUMAN (10 अक्टू. 2019); PMMVY (1 जन. 2017 — ₹5,000 पहली संतान, ₹6,000 दूसरी बालिका; MCP कार्ड); NFSA 2013 (5 जुलाई 2013 प्रभावी, 10 सित. 2013 राजपत्र — 75% ग्रामीण, 50% शहरी; 5 kg/35 kg; 18+ महिला मुखिया); परिवार नियोजन कार्यक्रम (1952)।
-            </td>
-            <td>
-                • <strong>ICDS:</strong> 70+ वरिष्ठ नागरिक शामिल नहीं हैं।<br>
-                • <strong>परिवार नियोजन:</strong> भारत 1952 में शुरू करने वाला विश्व का पहला देश (1956 गलत)।<br>
-                • <strong>ई-श्रम एकीकरण:</strong> NCS, ASEEM, उद्यम व 12+ योजनाओं से जुड़ा।
-            </td>
-        </tr>
-        <tr>
-            <td><strong>3. वित्त, उद्योग, पर्यावरण, UP व विविध</strong></td>
-            <td>
-                • <strong>वित्त/उद्योग:</strong> PMJDY (28 अग. 2014 — RuPay ₹2L बीमा, ₹10,000 OD); मुद्रा/PMMY (8 अप्रैल 2015 — शिशु, किशोर, तरुण, तरुण प्लस ₹20L); APY (9 मई 2015 — 18–40 वर्ष, 1 अक्टू. 2022 से आयकरदाता अपात्र); Start-up India (16 जन. 2016 — 10 वर्ष, ₹100 Cr टर्नओवर, 3 वर्ष कर छूट, FFS ₹10,000 Cr); PMVVY (4 मई 2017); स्वावलम्बिनी (फर. 2025); Make in India (25 सित. 2014); GeM (9 अग. 2016 — GFR नियम 149); निर्यात बंधु (अक्टू. 2011); ई-सत्यापन (13 दिस. 2021 — धारा 135A); नवीन PSE नीति (4 फर. 2021 — 4 रणनीतिक क्षेत्र); कॉर्पोरेट मित्र (MSME अनुपालन)।<br>
-                • <strong>पर्यावरण/UP/विविध:</strong> JJM (15 अग. 2019 — 55 LPCD, गोवा/बुरहानपुर); SBM (2 अक्टू. 2014); नमामि गंगे (जून 2014 — 8 स्तंभ); GOBARdhan (30 अप्रैल 2018); मिशन LiFE (20 अक्टू. 2022 — P3, 7 श्रेणियाँ); GIM (फर. 2014 — 1 Cr हेक्टेयर); NCAP/PRANA (जन. 2019 / 7 सित. 2021 — 40% PM10 कमी); RCA (25 नवं. 2021); GCP (13 अक्टू. 2023 — ICFRE); ज़ीरो पावर्टी UP (2 अक्टू. 2024 — ₹1.25L आय); ऑपरेशन कायाकल्प UP (2019 — 19 मानदंड); UP AGREES व AI PRAGYA (9 मई 2025 — 28 जिले, 10 लाख AI); किसान मित्र UP (18 जून 2001); निवेश मित्र, निवेश सारथी व कोशवाणी; रानी लक्ष्मीबाई कोष (6 फर. 2015 — ₹1–10 लाख); UP खाद्य प्रसंस्करण नीति 2022 (फर. 2023); UPSOCA (2014, लखनऊ); आदि कर्मयोगी (जून 2025); समुद्रयान/डीप ओशन (2021 — मत्स्य-6000, NIOT); एक देश एक धड़कन (मई 2025); भाषिणी (जुलाई 2022 — 22 भाषाएँ); NMM (फर. 2003 — IGNCA); NMMA (19 मार्च 2007 — ASI); निर्भय चेतना।
-            </td>
-            <td>
-                • <strong>APY:</strong> 1 अक्टू. 2022 से आयकरदाता अपात्र।<br>
-                • <strong>नवीन PSE नीति:</strong> 4 रणनीतिक क्षेत्र (परमाणु/अंतरिक्ष/रक्षा; परिवहन/दूरसंचार; ऊर्जा/खनिज; बैंकिंग/बीमा/वित्त)।<br>
-                • <strong>ऑपरेशन कायाकल्प:</strong> प्राथमिक/उच्च प्राथमिक विद्यालय (19 मानदंड)।<br>
-                • <strong>संस्था क्रम:</strong> NGMA (1954) &rarr; IGNCA (1985) &rarr; NMM (2003) &rarr; NMMA (2007)।
-            </td>
-        </tr>
-    </table>
-    <div class="footer-note">
-        संपूर्ण 81 योजनाएँ एवं तकनीकी बिंदु समाप्त | सर्वाधिकार सुरक्षित © TEAM ANURAG | जुड़ें: https://t.me/TeachingexamGKGSNotes (@TeachingexamGKGSNotes)
+    <!-- टॉप टिकर -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            ⚡ अयोध्या धाम व कैंट में 30 मिनट में तेज़ सर्विस • 🏛️ भारत सरकार MSME सर्टिफाइड • 🏢 IGL व Lodha Group अनुभवी • 🔧 Ashirvad Pipes प्रशिक्षित ITI प्लंबर • 📞 कॉल / WhatsApp: 8601513364
+        </div>
     </div>
-</div>
 
+    <!-- नेविगेशन -->
+    <header>
+        <div class="nav-inner">
+            <div class="brand">
+                <!-- लोगो फाइल: logo.png -->
+                <img src="logo.png" alt="पूर्वांचल पाइपकेयर लोगो" class="brand-logo" onerror="this.src='https://via.placeholder.com/60/0b2545/ffffff?text=PP'">
+                <div class="brand-title">
+                    <h1>पूर्वांचल पाइपकेयर</h1>
+                    <small>✔ MSME & ITI सर्टिफाइड • अयोध्या</small>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#certificates">सर्टिफिकेट्स</a>
+                <a href="#services">रेट कार्ड & कार्ट</a>
+                <a href="#booking">बुकिंग करें</a>
+            </nav>
+            <a href="tel:+918601513364" class="pulse-call">📞 8601513364</a>
+        </div>
+    </header>
+
+    <!-- हीरो सेक्शन -->
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <div class="mnc-pill">🏆 IGL • Lodha Group • Ashirvad Pipes अनुभवी विशेषज्ञ</div>
+                <h2>अयोध्या में <span>MNC क्वालिटी</span> की प्लंबिंग सर्विस अब आपके दरवाज़े पर</h2>
+                <p>महानगरों के बड़े प्रोजेक्ट्स (IGL गैस/पाइपलाइन व लोढ़ा ग्रुप) का तकनीकी अनुभव अब अयोध्या के घरों, होटलों और होमस्टे के लिए किफ़ायती दामों पर उपलब्ध।</p>
+                
+                <div class="offer-banner">
+                    🔥 स्पेशल ऑफ़र: चेकअप / विज़िट चार्ज मात्र ₹99 — रिपेयरिंग कराने पर ₹99 पूरी तरह FREE!
+                </div>
+
+                <div class="hero-cta">
+                    <a href="tel:+918601513364" class="btn-main btn-orange">📞 कॉल: 8601513364</a>
+                    <a href="#services" class="btn-main btn-whatsapp">🛒 रेट चुनें व WhatsApp करें</a>
+                </div>
+            </div>
+
+            <!-- पंकज की असली फोटो व परिचय कार्ड -->
+            <div class="pro-card">
+                <div class="pro-header">
+                    <!-- पंकज की फोटो फाइल: pankaj.jpg -->
+                    <img src="pankaj.jpg" alt="पंकज यादव" class="pro-photo" onerror="this.src='https://via.placeholder.com/80/38bdf8/ffffff?text=PY'">
+                    <div>
+                        <h3 style="font-size:1.2rem; font-weight:800;">पंकज यादव (Pro.)</h3>
+                        <span style="font-size:0.82rem; color:#7dd3fc;">चीफ़ प्लंबिंग टेक्नीशियन, अयोध्या</span><br>
+                        <small style="font-size:0.75rem; color:#cbd5e1;">📧 pankajplumbingexpert@gmail.com</small>
+                    </div>
+                </div>
+                <ul class="pro-list">
+                    <li>✅ <strong>योग्यता:</strong> NCVT / ITI सर्टिफाइड प्लंबर ट्रेड</li>
+                    <li>✅ <strong>सरकारी पंजीकरण:</strong> MSME (Udyam) रजिस्टर्ड उद्यम</li>
+                    <li>✅ <strong>ब्रांड ट्रेनिंग:</strong> Ashirvad Pipes प्रमाणित इंस्टॉलर</li>
+                    <li>✅ <strong>MNC अनुभव:</strong> IGL (Indraprastha Gas) व Lodha Group प्रोजेक्ट्स</li>
+                    <li>✅ <strong>सीधा संपर्क:</strong> 8601513364 (कॉल व WhatsApp)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- MNC व सर्टिफिकेशन बैज -->
+    <div class="credentials-wrap">
+        <div class="cred-grid">
+            <div class="cred-card">
+                <span class="cred-tag">GOVT. REGISTERED</span>
+                <h3>🏛️ MSME सर्टिफाइड</h3>
+                <p>भारत सरकार के सूक्ष्म, लघु एवं मध्यम उद्यम (Udyam) से पंजीकृत और विश्वसनीय सेवा।</p>
+            </div>
+            <div class="cred-card">
+                <span class="cred-tag">MNC PROJECT EXP.</span>
+                <h3>🏢 IGL व Lodha Group</h3>
+                <p>प्रमुख MNC कंपनियों (IGL व लोढ़ा ग्रुप) के हाई-स्टैंडर्ड पाइपलाइन प्रोजेक्ट्स में काम का अनुभव।</p>
+            </div>
+            <div class="cred-card">
+                <span class="cred-tag">BRAND CERTIFIED</span>
+                <h3>🔧 Ashirvad Pipes ट्रेंड</h3>
+                <p>CPVC, UPVC, SWR और आधुनिक कंसील्ड डायवर्टर फिटिंग की विशेष तकनीकी ट्रेनिंग।</p>
+            </div>
+            <div class="cred-card">
+                <span class="cred-tag">TECHNICAL DEGREE</span>
+                <h3>🎓 ITI सर्टिफाइड प्लंबर</h3>
+                <p>बिना दीवार या टाइल्स को नुकसान पहुँचाए सटीक लीकेज डिटेक्शन व रिपेयरिंग।</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- सर्टिफिकेट वेरिफिकेशन गैलरी -->
+    <section class="section" id="certificates">
+        <div class="sec-head">
+            <h2>हमारे प्रमाणपत्र और पंजीकरण (Verified Documents)</h2>
+            <p>ग्राहक व होटल संचालक निश्चिंत होकर नीचे दिए गए सर्टिफिकेट्स देख सकते हैं (ज़ूम करने के लिए फोटो पर क्लिक करें)</p>
+        </div>
+
+        <div class="cert-grid">
+            <div class="cert-box">
+                <!-- Udyam सर्टिफिकेट फाइल: udyam.jpg -->
+                <img src="udyam.jpg" alt="MSME Udyam Registration Certificate" onclick="zoomImg(this.src)" onerror="this.src='https://via.placeholder.com/400x240/f8fafc/0b2545?text=MSME+Udyam+Certificate+(udyam.jpg)'">
+                <h4>🏛️ भारत सरकार MSME (Udyam) पंजीकरण</h4>
+                <span>✔ Verified Business Registration</span>
+            </div>
+
+            <div class="cert-box">
+                <!-- ITI सर्टिफिकेट फाइल: iti.jpg -->
+                <img src="iti.jpg" alt="ITI Plumbing Trade Certificate" onclick="zoomImg(this.src)" onerror="this.src='https://via.placeholder.com/400x240/f8fafc/0b2545?text=ITI+Plumber+Certificate+(iti.jpg)'">
+                <h4>🎓 ITI प्लंबर ट्रेड सर्टिफिकेट</h4>
+                <span>✔ NCVT / SCVT Qualified Technician</span>
+            </div>
+
+            <div class="cert-box">
+                <!-- लोगो / ब्रांड बैज: logo.png -->
+                <img src="logo.png" alt="Purvanchal PipeCare Brand" onclick="zoomImg(this.src)" onerror="this.src='https://via.placeholder.com/400x240/f8fafc/0b2545?text=Purvanchal+PipeCare'">
+                <h4>🔧 Ashirvad Pipes & MNC प्रोजेक्ट अनुभव</h4>
+                <span>✔ IGL & Lodha Group Work Experience</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urban Company स्टाइल सर्विस और लाइव कार्ट -->
+    <section class="section" id="services">
+        <div class="sec-head">
+            <h2>स्मार्ट रेट कार्ड और लाइव बिल एस्टीमेट</h2>
+            <p>अपनी ज़रूरत की सेवा के सामने <strong>"+ जोड़ें"</strong> दबाएँ और नीचे अपना कुल खर्च देखें</p>
+        </div>
+
+        <div class="cat-tabs">
+            <button class="cat-btn active" onclick="filterServices('all', this)">सभी सेवाएँ</button>
+            <button class="cat-btn" onclick="filterServices('tap', this)">नल व बाथरूम</button>
+            <button class="cat-btn" onclick="filterServices('kitchen', this)">किचन व ब्लॉकेज</button>
+            <button class="cat-btn" onclick="filterServices('tank', this)">टंकी, गीज़र व होटल</button>
+        </div>
+
+        <div class="uc-grid">
+            <div class="uc-card" data-cat="tap">
+                <div class="uc-info">
+                    <div class="uc-rating">★ 4.9 • सबसे ज़्यादा बुक किया गया</div>
+                    <h4>नल (Tap / Bib Cock) बदलना या लीकेज</h4>
+                    <div class="uc-price">₹129 <del>₹250</del></div>
+                    <div class="uc-desc">पुराना नल बदलना, स्पिंडल ठीक करना या टपकता नल बंद करना।</div>
+                </div>
+                <button class="add-btn" onclick="toggleCart(this, 'नल रिपेयर / बदलना', 129)">+ जोड़ें</button>
+            </div>
+
+            <div class="uc-card" data-cat="kitchen">
+                <div class="uc-info">
+                    <div class="uc-rating">★ 4.8 • 30 मिनट सर्विस</div>
+                    <h4>किचन सिंक / वॉश बेसिन जाम खोलना</h4>
+                    <div class="uc-price">₹199 <del>₹350</del></div>
+                    <div class="uc-desc">पाइप ब्लॉकेज की सफाई व नया वेस्ट पाइप फिटिंग।</div>
+                </div>
+                <button class="add-btn" onclick="toggleCart(this, 'सिंक / बेसिन जाम खोलना', 199)">+ जोड़ें</button>
+            </div>
+
+            <div class="uc-card" data-cat="tap">
+                <div class="uc-info">
+                    <div class="uc-rating">★ 4.9 • आधुनिक फिटिंग</div>
+                    <h4>वॉल मिक्सर / डायवर्टर कार्ट्रिज रिपेयर</h4>
+                    <div class="uc-price">₹249 <del>₹450</del></div>
+                    <div class="uc-desc">शावर मिक्सर लीकेज, कार्ट्रिज या हेड बदलना।</div>
+                </div>
+                <button class="add-btn" onclick="toggleCart(this, 'वॉल मिक्सर / डायवर्टर रिपेयर', 249)">+ जोड़ें</button>
+            </div>
+
+            <div class="uc-card" data-cat="tap">
+                <div class="uc-info">
+                    <div class="uc-rating">★ 4.8 • कमोड व फ्लश</div>
+                    <h4>फ्लश टैंक (Cistern) व जेट स्प्रे रिपेयर</h4>
+                    <div class="uc-price">₹249 <del>₹400</del></div>
+                    <div class="uc-desc">फ्लश में लगातार पानी बहना या नया हेल्थ फॉसेट लगाना।</div>
+                </div>
+                <button class="add-btn" onclick="toggleCart(this, 'फ्लश टैंक व जेट स्प्रे रिपेयर', 249)">+ जोड़ें</button>
+            </div>
+
+            <div class="uc-card" data-cat="tank">
+                <div class="uc-info">
+                    <div class="uc-rating">★ 4.9 • हाइजीन क्लीनिंग</div>
+                    <h4>पानी की टंकी सफाई व फ्लोट वॉल्व</h4>
+                    <div class="uc-price">₹349 <del>₹550</del></div>
+                    <div class="uc-desc">ओवरहेड टैंक की पूरी सफाई व ओवरफ्लो वॉल्व सेटिंग।</div>
+                </div>
+                <button class="add-btn" onclick="toggleCart(this, 'पानी टंकी सफाई व वॉल्व', 349)">+ जोड़ें</button>
+            </div>
+
+            <div class="uc-card" data-cat="tank">
+                <div class="uc-info">
+                    <div class="uc-rating">★ 5.0 • होटल व होमस्टे स्पेशल</div>
+                    <h4>होटल मासिक मेंटेनेंस पैक (AMC)</h4>
+                    <div class="uc-price">₹999<small>/माह</small> <del>₹2000</del></div>
+                    <div class="uc-desc">महीने में 4 इमरजेंसी विज़िट तक लेबर चार्ज पूरी तरह FREE।</div>
+                </div>
+                <button class="add-btn" onclick="toggleCart(this, 'होटल मासिक AMC पैक', 999)">+ जोड़ें</button>
+            </div>
+        </div>
+
+        <!-- लाइव एस्टीमेट कार्ट -->
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h3 style="color:var(--navy); font-size:1.15rem;">🧾 आपका अनुमानित सर्विस बिल</h3>
+                <span style="background:#fef3c7; color:#92400e; padding:4px 10px; border-radius:50px; font-size:0.78rem; font-weight:800;" id="visitBadge">विज़िट चार्ज: ₹99</span>
+            </div>
+            <div id="cartList" style="margin-bottom:12px;">
+                <p style="color:var(--muted); font-size:0.9rem;">अभी कोई काम नहीं चुना गया है (केवल इंस्पेक्शन/चेकअप के लिए ₹99 लागू होगा)।</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1.5px solid #e2e8f0; padding-top:12px;">
+                <div>
+                    <small style="color:var(--muted);">कुल अनुमानित लेबर चार्ज:</small>
+                    <div style="font-size:1.4rem; font-weight:900; color:var(--navy);" id="cartTotal">₹99</div>
+                </div>
+                <a href="#booking" class="btn-main btn-whatsapp" style="padding:10px 18px; font-size:0.92rem;">आगे बुकिंग करें ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- बुकिंग सेक्शन -->
+    <section class="section" id="booking">
+        <div class="book-grid">
+            <div class="box-white">
+                <h3 style="color:var(--navy); margin-bottom:14px;">📲 30-मिनट सर्विस बुकिंग (WhatsApp)</h3>
+                <form onsubmit="bookNow(event)">
+                    <div class="f-group">
+                        <label>आपका नाम / होटल का नाम *</label>
+                        <input type="text" id="bName" placeholder="अपना नाम लिखें" required maxlength="60">
+                    </div>
+                    <div class="f-group">
+                        <label>मोबाइल नंबर *</label>
+                        <input type="tel" id="bPhone" placeholder="10 अंकों का मोबाइल नंबर" required pattern="[0-9]{10}" maxlength="10">
+                    </div>
+                    <div class="f-group">
+                        <label>अयोध्या में पता / कॉलोनी *</label>
+                        <input type="text" id="bArea" placeholder="जैसे: राम पथ, नया घाट, नाका, कैंट" required maxlength="100">
+                    </div>
+                    <div class="f-group">
+                        <label>चुनी गई सेवा / समस्या *</label>
+                        <input type="text" id="bWork" value="सामान्य इंस्पेक्शन / चेकअप (₹99)" required maxlength="150">
+                    </div>
+                    <button type="submit" class="wa-submit">💬 WhatsApp पर बुकिंग कन्फर्म करें (8601513364)</button>
+                </form>
+            </div>
+
+            <div class="box-white">
+                <h3 style="color:var(--navy); margin-bottom:12px;">📞 सीधा संपर्क व सेवा विवरण</h3>
+                <ul style="list-style:none; font-size:0.92rem; line-height:1.95; color:var(--text);">
+                    <li>📱 <strong>कॉल व WhatsApp:</strong> <a href="tel:+918601513364" style="color:var(--blue); font-weight:800;">+91 86015 13364</a></li>
+                    <li>📧 <strong>ईमेल:</strong> <a href="mailto:pankajplumbingexpert@gmail.com" style="color:var(--blue); font-weight:700;">pankajplumbingexpert@gmail.com</a></li>
+                    <li>🏛️ <strong>पहचान:</strong> MSME (Udyam) रजिस्टर्ड व ITI प्रमाणित</li>
+                    <li>🔧 <strong>ब्रांड्स:</strong> Ashirvad, Astral, Jaguar, Hindware विशेषज्ञ</li>
+                    <li>📍 <strong>क्षेत्र:</strong> अयोध्या धाम, नया घाट, साकेतपुरी, देवकाली, नाका, रिकाबगंज व अयोध्या कैंट।</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ज़ूम इमेज मोडल -->
+    <div class="modal" id="imgModal" onclick="this.style.display='none'">
+        <img id="modalImg" src="" alt="Certificate Zoom">
+    </div>
+
+    <!-- मोबाइल बॉटम ऐप बार -->
+    <div class="bottom-bar">
+        <a href="tel:+918601513364" style="background:var(--orange);">📞 कॉल: 8601513364</a>
+        <a href="https://wa.me/918601513364" target="_blank" style="background:var(--wa);">💬 WhatsApp चैट</a>
+    </div>
+
+    <script>
+        function zoomImg(src) {
+            document.getElementById('modalImg').src = src;
+            document.getElementById('imgModal').style.display = 'flex';
+        }
+
+        function filterServices(cat, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.uc-card').forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+            });
+        }
+
+        let cart = [];
+        function toggleCart(btn, name, price) {
+            const idx = cart.findIndex(item => item.name === name);
+            if (idx > -1) {
+                cart.splice(idx, 1);
+                btn.classList.remove('added');
+                btn.innerText = '+ जोड़ें';
+            } else {
+                cart.push({ name, price });
+                btn.classList.add('added');
+                btn.innerText = '✔ जुड़ा हुआ';
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cartList');
+            const totalEl = document.getElementById('cartTotal');
+            const badge = document.getElementById('visitBadge');
+            const workInput = document.getElementById('bWork');
+
+            if (cart.length === 0) {
+                list.innerHTML = '<p style="color:var(--muted); font-size:0.9rem;">अभी कोई काम नहीं चुना गया है (केवल इंस्पेक्शन/चेकअप के लिए ₹99 लागू होगा)।</p>';
+                totalEl.innerText = '₹99';
+                badge.innerText = 'विज़िट चार्ज: ₹99';
+                badge.style.background = '#fef3c7';
+                badge.style.color = '#92400e';
+                workInput.value = 'सामान्य इंस्पेक्शन / चेकअप (₹99)';
+                return;
+            }
+
+            let sum = 0;
+            list.innerHTML = cart.map(item => {
+                sum += item.price;
+                return `<div class="cart-row"><span>🔧 ${item.name}</span><strong>₹${item.price}</strong></div>`;
+            }).join('');
+
+            badge.innerText = '🎉 ₹99 विज़िट चार्ज FREE (माफ़)';
+            badge.style.background = '#dcfce7';
+            badge.style.color = '#15803d';
+            totalEl.innerText = '₹' + sum;
+            workInput.value = cart.map(i => `${i.name} (₹${i.price})`).join(', ') + ` | कुल: ₹${sum}`;
+        }
+
+        function cleanText(str) {
+            return str.replace(/[<>]/g, '').trim();
+        }
+
+        function bookNow(e) {
+            e.preventDefault();
+            const pankajNumber = "918601513364";
+
+            const name = cleanText(document.getElementById('bName').value);
+            const phone = cleanText(document.getElementById('bPhone').value);
+            const area = cleanText(document.getElementById('bArea').value);
+            const work = cleanText(document.getElementById('bWork').value);
+
+            const msg = `*नई प्लंबिंग बुकिंग (पूर्वांचल पाइपकेयर, अयोध्या)* 🔧%0A%0A` +
+                        `👤 *ग्राहक/होटल:* ${name}%0A` +
+                        `📞 *मोबाइल:* ${phone}%0A` +
+                        `📍 *पता:* ${area}%0A` +
+                        `🛠️ *चुनी गई सेवा:* ${work}%0A%0A` +
+                        `कृपया 30 मिनट में संपर्क करें।`;
+
+            window.open(`https://wa.me/${pankajNumber}?text=${msg}`, '_blank', 'noopener,noreferrer');
+        }
+    </script>
 </body>
 </html>
-``` [cite: 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220]
