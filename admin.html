@@ -250,7 +250,7 @@
 
         /* 4. कंटेनर और कार्ड्स */
         .container {
-            max-width: 600px;
+            max-width: 620px;
             margin: 14px auto;
             padding: 0 14px;
         }
@@ -272,7 +272,6 @@
             margin-bottom: 12px;
         }
 
-        /* क्विक चिप्स */
         .quick-chips {
             display: flex;
             gap: 6px;
@@ -336,7 +335,6 @@
             cursor: pointer;
         }
 
-        /* जॉब कार्ड्स */
         .filter-bar {
             display: flex;
             gap: 6px;
@@ -370,7 +368,7 @@
 
         .job-item.done {
             border-left-color: var(--green);
-            opacity: 0.86;
+            opacity: 0.9;
         }
 
         .job-actions {
@@ -382,17 +380,17 @@
 
         .action-btn {
             flex: 1;
+            min-width: 72px;
             text-align: center;
             padding: 8px 6px;
             border-radius: 8px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 800;
             text-decoration: none;
             border: none;
             cursor: pointer;
         }
 
-        /* ब्रेकडाउन ग्रिड */
         .breakdown-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -433,6 +431,79 @@
             color: var(--navy);
         }
 
+        /* 5. ग्राहक बिल रसीद मोडल (Invoice Modal) */
+        #invoiceModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.88);
+            z-index: 9500;
+            overflow-y: auto;
+            padding: 14px;
+        }
+
+        .inv-box {
+            background: #fff;
+            max-width: 540px;
+            margin: 10px auto;
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .inv-double-border {
+            border: 5px double var(--navy);
+            border-radius: 8px;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .inv-watermark {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 210px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .inv-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--orange);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .inv-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.86rem;
+        }
+
+        .inv-table th, .inv-table td {
+            border: 1px solid var(--navy);
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        .inv-table th {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .inv-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
         /* बॉटम नेविगेशन */
         .bottom-nav {
             position: fixed;
@@ -469,7 +540,7 @@
             margin-bottom: 2px;
         }
 
-        /* 5. प्रिंट-रेडी डबल बॉर्डर व लोगो वाली PDF रिपोर्ट */
+        /* 6. प्रिंट / PDF मोड (हिसाब रिपोर्ट या बिल रसीद दोनों के लिए) */
         #pdfPrintSheet { display: none; }
 
         @media print {
@@ -586,6 +657,65 @@
         </div>
     </div>
 
+    <!-- ग्राहक बिल रसीद मोडल (Invoice Generator) -->
+    <div id="invoiceModal">
+        <div class="inv-box">
+            <div class="inv-double-border">
+                <img src="logo.png" alt="" class="inv-watermark" onerror="this.style.display='none'">
+                <div style="position:relative; z-index:1;">
+                    <div class="inv-head">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="logo.png" alt="Logo" style="width:48px; height:48px; border-radius:50%; border:2px solid var(--navy); background:#fff;" onerror="this.style.display='none'">
+                            <div>
+                                <div style="font-weight:900; color:var(--navy); font-size:1rem;">पूर्वांचल पाइपकेयर</div>
+                                <small style="color:var(--muted); font-size:0.74rem;">पंकज यादव (ITI & MSME) • अयोध्या</small>
+                            </div>
+                        </div>
+                        <div style="text-align:right; font-size:0.76rem;">
+                            <strong>बिल: <span id="mBillNo">PPC-101</span></strong><br>
+                            <span id="mBillDate"></span>
+                        </div>
+                    </div>
+
+                    <div style="font-size:0.86rem; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #cbd5e1; line-height:1.6;">
+                        <strong>ग्राहक:</strong> <span id="mCustName">-</span> | <strong>मो.:</strong> <span id="mCustPhone">-</span><br>
+                        <strong>पता:</strong> <span id="mCustAddr">-</span>
+                    </div>
+
+                    <table class="inv-table">
+                        <thead>
+                            <tr>
+                                <th>काम / पार्ट्स विवरण</th>
+                                <th style="width:95px; text-align:right;">राशि (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="text" id="mWorkInput" style="padding:6px; font-size:0.86rem;" oninput="updateInvoicePreview()"></td>
+                                <td><input type="number" id="mAmtInput" style="padding:6px; font-size:0.86rem; text-align:right; font-weight:800;" oninput="updateInvoicePreview()"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:#ecfdf5; border:1.5px solid var(--green); padding:10px 12px; border-radius:8px;">
+                        <strong style="font-size:0.92rem;">कुल देय राशि:</strong>
+                        <strong style="font-size:1.25rem; color:#15803d;" id="mGrandTotal">₹0</strong>
+                    </div>
+
+                    <div style="margin-top:10px; font-size:0.76rem; color:var(--muted); text-align:center;">
+                        📞 8601513364 • 📧 pankajplumbingexpert@gmail.com • धन्यवाद!
+                    </div>
+                </div>
+            </div>
+
+            <div class="inv-actions">
+                <button onclick="printInvoicePDF()" class="btn-primary" style="background:var(--orange);">🖨️ PDF डाउनलोड करें</button>
+                <button onclick="sendInvoiceToWhatsApp()" class="btn-primary" style="background:var(--wa);">💬 WhatsApp पर भेजें</button>
+                <button onclick="closeInvoiceModal()" style="grid-column:span 2; background:#e2e8f0; color:#0f172a; border:none; padding:10px; border-radius:10px; font-weight:800; cursor:pointer;">✖ बंद करें</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ऐप हेडर (लोगो के साथ) -->
     <div class="app-header">
         <div class="header-top">
@@ -593,11 +723,12 @@
                 <img src="logo.png" alt="Logo" class="admin-logo" onerror="this.style.display='none'">
                 <div>
                     <h1 style="font-size:1.06rem; font-weight:900;">🔧 पंकज डायरी & हिसाब</h1>
-                    <span id="todayDateLabel" style="font-size:0.74rem; opacity:0.9;">अयोध्या • लाइव अलर्ट चालू 🟢</span>
+                    <span id="todayDateLabel" style="font-size:0.74rem; opacity:0.9;">अयोध्या • लाइव 🟢</span>
                 </div>
             </div>
             <div style="display:flex; gap:5px;">
                 <button class="mini-btn" onclick="checkLiveBookings(true)">🔄 अलर्ट</button>
+                <button class="mini-btn" onclick="openInvoiceModal({ client: 'ग्राहक जी', phone: '', location: 'अयोध्या', work: 'प्लंबिंग सेवा / रिपेयर', amount: 149 })" style="background:#16a34a; border-color:#fff;">🧾 बिल</button>
                 <button class="mini-btn" onclick="generatePDFReport()" style="background:#ff6b00; border-color:#fff;">📄 PDF</button>
             </div>
         </div>
@@ -741,7 +872,7 @@
             <div class="card">
                 <h3>📄 बॉर्डर और लोगो के साथ PDF रिपोर्ट</h3>
                 <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">ऊपर <strong>आज / इस महीने / कुल</strong> चुनकर नीचे बटन दबाएँ—लोगो, वॉटरमार्क और डबल बॉर्डर के साथ A4 PDF बन जाएगी।</p>
-                <button onclick="generatePDFReport()" class="btn-primary" style="background:#0284c7; margin-bottom:10px;">🖨️ PDF रिपोर्ट डाउनलोड / प्रिंट करें</button>
+                <button onclick="generatePDFReport()" class="btn-primary" style="background:#0284c7; margin-bottom:10px;">🖨️ हिसाब PDF डाउनलोड / प्रिंट करें</button>
                 <button onclick="shareWhatsAppReport()" class="btn-primary" style="background:var(--wa); margin-bottom:16px;">📲 WhatsApp पर हिसाब भेजें</button>
 
                 <h3>🔐 सुरक्षा और डेटा बैकअप</h3>
@@ -764,7 +895,7 @@
 
     </div>
 
-    <!-- प्रिंट-रेडी PDF लेआउट (डबल बॉर्डर, लोगो हेडर और वॉटरमार्क के साथ) -->
+    <!-- प्रिंट / PDF शीट (हिसाब रिपोर्ट व बिल रसीद दोनों के लिए) -->
     <div id="pdfPrintSheet">
         <div class="pdf-outer-border">
             <img src="logo.png" alt="" class="pdf-watermark">
@@ -778,36 +909,12 @@
                     </div>
                 </div>
                 <div style="text-align:right; font-size:11px;">
-                    <strong style="font-size:13px; color:#0b2545;">लेखा-जोखा रिपोर्ट (PDF)</strong><br>
-                    अवधि: <span id="pdfPeriodText">आज</span><br>
-                    प्रिंट तिथि: <span id="pdfPrintDate"></span>
+                    <strong style="font-size:13px; color:#0b2545;" id="pdfDocTitle">लेखा-जोखा रिपोर्ट (PDF)</strong><br>
+                    विवरण: <span id="pdfPeriodText">आज</span><br>
+                    दिनांक: <span id="pdfPrintDate"></span>
                 </div>
             </div>
-
-            <div class="pdf-summary">
-                <div><small>कुल कमाई (+)</small><div style="font-size:16px; font-weight:900; color:#16a34a;" id="pdfInc">₹0</div></div>
-                <div><small>कुल खर्च (-)</small><div style="font-size:16px; font-weight:900; color:#dc2626;" id="pdfExp">₹0</div></div>
-                <div><small>शुद्ध बचत (Net Profit)</small><div style="font-size:16px; font-weight:900; color:#0b2545;" id="pdfNet">₹0</div></div>
-            </div>
-
-            <table class="pdf-table">
-                <thead>
-                    <tr>
-                        <th>क्र.</th>
-                        <th>तारीख</th>
-                        <th>मद / श्रेणी</th>
-                        <th>विवरण (नोट)</th>
-                        <th>माध्यम</th>
-                        <th>राशि (₹)</th>
-                    </tr>
-                </thead>
-                <tbody id="pdfTableBody"></tbody>
-            </table>
-
-            <div style="margin-top:35px; display:flex; justify-content:space-between; font-size:12px; color:#334155; position:relative; z-index:1;">
-                <div>अयोध्या धाम व कैंट • 30-मिनट इमरजेंसी सर्विस</div>
-                <div><strong>हस्ताक्षर: पंकज यादव (संचालक)</strong></div>
-            </div>
+            <div id="pdfDynamicBody"></div>
         </div>
     </div>
 
@@ -819,7 +926,6 @@
     </div>
 
     <script>
-        // आपका असली Google Apps Script Web App URL
         const LIVE_BRIDGE_URL = "https://script.google.com/macros/s/AKfycbxrCC4LbAyahP6oBO_qwoLFcLilp4psPTWkTS0Aa7IhYw4sKUIgKkM5mDQy2xtjgaYW_g/exec";
 
         let savedPin = localStorage.getItem('pankaj_app_pin') || '1234';
@@ -828,6 +934,7 @@
         let currentPeriod = 'today';
         let currentFilter = 'all';
         let incomingBooking = null;
+        let currentInvoiceData = {};
 
         const todayISO = new Date().toISOString().split('T')[0];
         const currentMonthISO = todayISO.slice(0, 7);
@@ -888,7 +995,7 @@
             try {
                 const res = await fetch(LIVE_BRIDGE_URL);
                 const data = await res.json();
-                const newOne = data.find(b => b.status === "NEW");
+                const newOne = Array.isArray(data) ? data.find(b => b.status === "NEW") : null;
                 if (newOne) {
                     incomingBooking = newOne;
                     document.getElementById('alWork').innerText = newOne.work;
@@ -1018,12 +1125,105 @@
                     <div class="job-actions">
                         <a href="tel:${j.phone}" class="action-btn" style="background:#e0f2fe; color:#0369a1;">📞 कॉल</a>
                         <a href="https://wa.me/91${j.phone}?text=नमस्ते ${encodeURIComponent(j.client)}, मैं पंकज यादव (पूर्वांचल पाइपकेयर, अयोध्या) से बोल रहा हूँ।" target="_blank" class="action-btn" style="background:#dcfce7; color:#15803d;">💬 WA</a>
-                        ${j.mapUrl ? `<a href="${j.mapUrl}" target="_blank" class="action-btn" style="background:#fef3c7; color:#92400e;">🗺️ मैप</a>` : ''}
-                        ${j.status === 'pending' ? `<button class="action-btn" style="background:var(--green); color:#fff;" onclick="completeJob(${j.id})">✅ पूरा & पैसा</button>` : ''}
-                        <button class="action-btn" style="background:#fee2e2; color:#b91c1c; max-width:38px;" onclick="deleteJob(${j.id})">🗑️</button>
+                        <button class="action-btn" style="background:#fef3c7; color:#92400e;" onclick="openInvoiceModalById(${j.id})">🧾 बिल (PDF)</button>
+                        ${j.status === 'pending' ? `<button class="action-btn" style="background:var(--green); color:#fff;" onclick="completeJob(${j.id})">✅ पूरा</button>` : ''}
+                        <button class="action-btn" style="background:#fee2e2; color:#b91c1c; max-width:36px;" onclick="deleteJob(${j.id})">🗑️</button>
                     </div>
                 </div>
             `).join('');
+        }
+
+        // बिल रसीद मोडल खोलना
+        function openInvoiceModalById(id) {
+            const job = jobs.find(j => j.id === id);
+            if (job) openInvoiceModal(job);
+        }
+
+        function openInvoiceModal(data) {
+            currentInvoiceData = data;
+            document.getElementById('mBillNo').innerText = 'PPC-' + String(Date.now()).slice(-4);
+            document.getElementById('mBillDate').innerText = new Date().toLocaleDateString('hi-IN');
+            document.getElementById('mCustName').innerText = data.client || 'ग्राहक जी';
+            document.getElementById('mCustPhone').innerText = data.phone || '-';
+            document.getElementById('mCustAddr').innerText = data.location || 'अयोध्या';
+            document.getElementById('mWorkInput').value = data.work || 'प्लंबिंग सेवा';
+            document.getElementById('mAmtInput').value = data.amount || 0;
+            updateInvoicePreview();
+            document.getElementById('invoiceModal').style.display = 'block';
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoiceModal').style.display = 'none';
+        }
+
+        function updateInvoicePreview() {
+            const amt = Number(document.getElementById('mAmtInput').value) || 0;
+            document.getElementById('mGrandTotal').innerText = '₹' + amt;
+        }
+
+        function printInvoicePDF() {
+            const billNo = document.getElementById('mBillNo').innerText;
+            const cName = document.getElementById('mCustName').innerText;
+            const cPhone = document.getElementById('mCustPhone').innerText;
+            const cAddr = document.getElementById('mCustAddr').innerText;
+            const work = document.getElementById('mWorkInput').value.trim() || 'प्लंबिंग सेवा';
+            const amt = Number(document.getElementById('mAmtInput').value) || 0;
+
+            document.getElementById('pdfDocTitle').innerText = `डिजिटल बिल रसीद (${billNo})`;
+            document.getElementById('pdfPeriodText').innerText = `ग्राहक: ${cName}`;
+            document.getElementById('pdfPrintDate').innerText = new Date().toLocaleDateString('hi-IN');
+
+            document.getElementById('pdfDynamicBody').innerHTML = `
+                <div style="background:#f8fafc; border:1px solid #0b2545; padding:12px; border-radius:6px; font-size:13px; line-height:1.7; position:relative; z-index:1;">
+                    <strong>ग्राहक का नाम:</strong> ${cName} &nbsp;|&nbsp; <strong>मोबाइल:</strong> ${cPhone}<br>
+                    <strong>पता / लोकेशन:</strong> ${cAddr}
+                </div>
+                <table class="pdf-table">
+                    <thead>
+                        <tr>
+                            <th>क्र.</th>
+                            <th>किए गए कार्य / स्पेयर पार्ट्स का विवरण</th>
+                            <th style="text-align:right;">राशि (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>${work}</td>
+                            <td style="text-align:right; font-weight:800;">₹${amt}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top:14px; background:#ecfdf5; border:2px solid #16a34a; padding:12px; border-radius:6px; display:flex; justify-content:space-between; font-size:15px; font-weight:900; position:relative; z-index:1;">
+                    <span>कुल प्राप्त / देय राशि:</span>
+                    <span style="color:#15803d;">₹${amt}</span>
+                </div>
+                <div style="margin-top:35px; display:flex; justify-content:space-between; font-size:12px; color:#334155; position:relative; z-index:1;">
+                    <div>सेवा के लिए धन्यवाद • पूर्वांचल पाइपकेयर, अयोध्या</div>
+                    <div><strong>हस्ताक्षर: पंकज यादव (संचालक)</strong></div>
+                </div>
+            `;
+            window.print();
+        }
+
+        function sendInvoiceToWhatsApp() {
+            const billNo = document.getElementById('mBillNo').innerText;
+            const cName = document.getElementById('mCustName').innerText;
+            const cPhone = (document.getElementById('mCustPhone').innerText || '').replace(/\D/g, '');
+            const work = document.getElementById('mWorkInput').value.trim() || 'प्लंबिंग सेवा';
+            const amt = Number(document.getElementById('mAmtInput').value) || 0;
+
+            const msg = `*पूर्वांचल पाइपकेयर — बिल रसीद* 🧾%0A` +
+                        `बिल नं.: *${billNo}* | दिनांक: ${new Date().toLocaleDateString('hi-IN')}%0A` +
+                        `ग्राहक: *${cName}*%0A` +
+                        `काम: ${work}%0A` +
+                        `💰 *कुल राशि:* *₹${amt}*%0A%0A` +
+                        `धन्यवाद!%0A*पंकज यादव (ITI & MSME)* • 📞 8601513364`;
+
+            const url = cPhone.length === 10
+                ? `https://wa.me/91${cPhone}?text=${msg}`
+                : `https://wa.me/?text=${msg}`;
+            window.open(url, '_blank');
         }
 
         function quickAdd(type, category, amount, note) {
@@ -1123,23 +1323,18 @@
                         `📅 *अवधि:* ${label}%0A` +
                         `➕ *कुल कमाई:* ${document.getElementById('totalIncome').innerText}%0A` +
                         `➖ *कुल खर्च:* ${document.getElementById('totalExpense').innerText}%0A` +
-                        `💰 *शुद्ध बचत:* ${document.getElementById('netBalance').innerText}%0A` +
-                        `🔧 *प्लंबिंग:* ${document.getElementById('bdPlumbing').innerText} | 🏍️ *बाइक:* ${document.getElementById('bdBike').innerText}`;
+                        `💰 *शुद्ध बचत:* ${document.getElementById('netBalance').innerText}`;
             window.open(`https://wa.me/918601513364?text=${msg}`, '_blank');
         }
 
-        // डबल बॉर्डर, लोगो और वॉटरमार्क के साथ PDF रिपोर्ट
         function generatePDFReport() {
             const filtered = getFilteredTransactions();
             const labels = { today: `आज (${todayISO})`, month: `इस महीने (${currentMonthISO})`, all: 'संपूर्ण रिकॉर्ड (All Time)' };
+            document.getElementById('pdfDocTitle').innerText = 'लेखा-जोखा रिपोर्ट (PDF)';
             document.getElementById('pdfPeriodText').innerText = labels[currentPeriod];
             document.getElementById('pdfPrintDate').innerText = new Date().toLocaleDateString('hi-IN');
-            document.getElementById('pdfInc').innerText = document.getElementById('totalIncome').innerText;
-            document.getElementById('pdfExp').innerText = document.getElementById('totalExpense').innerText;
-            document.getElementById('pdfNet').innerText = document.getElementById('netBalance').innerText;
 
-            const tbody = document.getElementById('pdfTableBody');
-            tbody.innerHTML = filtered.length === 0
+            const rowsHTML = filtered.length === 0
                 ? `<tr><td colspan="6" style="text-align:center;">इस अवधि में कोई लेन-देन दर्ज नहीं है।</td></tr>`
                 : filtered.map((t, idx) => `
                     <tr>
@@ -1154,6 +1349,30 @@
                     </tr>
                 `).join('');
 
+            document.getElementById('pdfDynamicBody').innerHTML = `
+                <div class="pdf-summary">
+                    <div><small>कुल कमाई (+)</small><div style="font-size:16px; font-weight:900; color:#16a34a;">${document.getElementById('totalIncome').innerText}</div></div>
+                    <div><small>कुल खर्च (-)</small><div style="font-size:16px; font-weight:900; color:#dc2626;">${document.getElementById('totalExpense').innerText}</div></div>
+                    <div><small>शुद्ध बचत (Net Profit)</small><div style="font-size:16px; font-weight:900; color:#0b2545;">${document.getElementById('netBalance').innerText}</div></div>
+                </div>
+                <table class="pdf-table">
+                    <thead>
+                        <tr>
+                            <th>क्र.</th>
+                            <th>तारीख</th>
+                            <th>मद / श्रेणी</th>
+                            <th>विवरण (नोट)</th>
+                            <th>माध्यम</th>
+                            <th>राशि (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHTML}</tbody>
+                </table>
+                <div style="margin-top:35px; display:flex; justify-content:space-between; font-size:12px; color:#334155; position:relative; z-index:1;">
+                    <div>अयोध्या धाम व कैंट • 30-मिनट इमरजेंसी सर्विस</div>
+                    <div><strong>हस्ताक्षर: पंकज यादव (संचालक)</strong></div>
+                </div>
+            `;
             window.print();
         }
 
