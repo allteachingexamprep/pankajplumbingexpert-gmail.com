@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b2545">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>पंकज काम व हिसाब प्रो | पूर्वांचल पाइपकेयर</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0b2545;
+            --blue: #134074;
+            --sky: #00a8e8;
+            --orange: #ff6b00;
+            --green: #16a34a;
+            --red: #dc2626;
+            --wa: #25D366;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 92px;
+        }
+
+        /* 1. PIN लॉक स्क्रीन */
+        #lockScreen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0b2545 0%, #134074 100%);
+            color: #fff;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .pin-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            padding: 28px 24px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .pin-input {
+            width: 165px;
+            text-align: center;
+            font-size: 1.8rem;
+            letter-spacing: 8px;
+            padding: 10px;
+            border-radius: 12px;
+            border: none;
+            margin: 14px 0;
+            font-weight: 900;
+            outline: none;
+        }
+
+        /* 2. RAPIDO स्टाइल लाइव बुकिंग अलर्ट पॉप-अप */
+        #rapidoAlert {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.86);
+            z-index: 8888;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .alert-card {
+            background: #fff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            animation: popIn 0.35s ease-out;
+            border: 3px solid var(--orange);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.82); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .alert-top {
+            background: linear-gradient(90deg, #ff6b00, #ea580c);
+            color: #fff;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .alert-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #0b2545;
+            color: #fff;
+            text-align: center;
+            padding: 14px;
+        }
+
+        .alert-stats div strong {
+            display: block;
+            font-size: 1.45rem;
+            color: #fde047;
+        }
+
+        .alert-body {
+            padding: 18px;
+            font-size: 0.94rem;
+            line-height: 1.65;
+        }
+
+        .alert-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 0 18px 18px;
+        }
+
+        .btn-accept {
+            grid-column: span 2;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 1.06rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+        }
+
+        /* 3. ऐप हेडर लोगो के साथ */
+        .app-header {
+            background: linear-gradient(135deg, var(--navy), #0077b6);
+            color: #fff;
+            padding: 14px 16px 20px;
+            border-bottom-left-radius: 22px;
+            border-bottom-right-radius: 22px;
+            box-shadow: 0 6px 18px rgba(11, 37, 69, 0.22);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--orange);
+            background: #fff;
+        }
+
+        .mini-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .period-tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .period-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            padding: 6px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .period-btn.active {
+            background: #fff;
+            color: var(--navy);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .sum-box {
+            background: rgba(255, 255, 255, 0.14);
+            padding: 10px 6px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .sum-box small {
+            font-size: 0.72rem;
+            display: block;
+            opacity: 0.92;
+        }
+
+        .sum-box strong {
+            font-size: 1.06rem;
+            font-weight: 900;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* 4. कंटेनर और कार्ड्स */
+        .container {
+            max-width: 600px;
+            margin: 14px auto;
+            padding: 0 14px;
+        }
+
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            font-size: 1.02rem;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        /* क्विक चिप्स */
+        .quick-chips {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .chip {
+            padding: 6px 11px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .chip-in { background: #dcfce7; color: #15803d; }
+        .chip-out { background: #fee2e2; color: #b91c1c; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--sky);
+            background: #fff;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* जॉब कार्ड्स */
+        .filter-bar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .filter-btn {
+            padding: 6px 12px;
+            border-radius: 50px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--navy);
+            color: #fff;
+            border-color: var(--navy);
+        }
+
+        .job-item {
+            background: #fff;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-left: 5px solid var(--orange);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .job-item.done {
+            border-left-color: var(--green);
+            opacity: 0.86;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            flex: 1;
+            text-align: center;
+            padding: 8px 6px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ब्रेकडाउन ग्रिड */
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .bd-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .bd-item strong {
+            display: block;
+            font-size: 0.98rem;
+            color: var(--navy);
+            margin-top: 2px;
+        }
+
+        .money-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .money-item:last-child { border-bottom: none; }
+
+        .mode-tag {
+            background: #e2e8f0;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* बॉटम नेविगेशन */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            box-shadow: 0 -3px 14px rgba(0, 0, 0, 0.09);
+            z-index: 999;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 9px 4px;
+            text-align: center;
+            border: none;
+            background: none;
+            color: var(--muted);
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .nav-tab.active {
+            color: var(--navy);
+            border-top: 3px solid var(--orange);
+            background: #f8fafc;
+        }
+
+        .nav-tab span {
+            display: block;
+            font-size: 1.25rem;
+            margin-bottom: 2px;
+        }
+
+        /* 5. प्रिंट-रेडी डबल बॉर्डर व लोगो वाली PDF रिपोर्ट */
+        #pdfPrintSheet { display: none; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #pdfPrintSheet, #pdfPrintSheet * { visibility: visible; }
+            #pdfPrintSheet {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #fff;
+                padding: 10px;
+            }
+            .pdf-outer-border {
+                border: 5px double #0b2545;
+                padding: 20px;
+                border-radius: 8px;
+                min-height: 96vh;
+                position: relative;
+                overflow: hidden;
+            }
+            .pdf-watermark {
+                position: fixed;
+                top: 52%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 280px;
+                opacity: 0.08;
+                pointer-events: none;
+                z-index: 0;
+            }
+            .pdf-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                border-bottom: 2.5px solid #ff6b00;
+                padding-bottom: 12px;
+                margin-bottom: 16px;
+                position: relative;
+                z-index: 1;
+            }
+            .pdf-summary {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                background: #f1f5f9 !important;
+                padding: 12px;
+                border: 1.5px solid #0b2545;
+                border-radius: 6px;
+                text-align: center;
+                position: relative;
+                z-index: 1;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .pdf-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 14px;
+                font-size: 12px;
+                position: relative;
+                z-index: 1;
+            }
+            .pdf-table th, .pdf-table td {
+                border: 1px solid #0b2545;
+                padding: 7px 8px;
+                text-align: left;
+            }
+            .pdf-table th {
+                background: #0b2545 !important;
+                color: #fff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PIN लॉक स्क्रीन (डिफ़ॉल्ट PIN: 1234) -->
+    <div id="lockScreen">
+        <div class="pin-box">
+            <img src="logo.png" alt="Logo" style="width:72px; height:72px; border-radius:50%; border:2.5px solid #ff6b00; background:#fff;" onerror="this.style.display='none'">
+            <h2 style="font-size:1.22rem; margin-top:8px;">पंकज डायरी & हिसाब</h2>
+            <p style="font-size:0.8rem; color:#cbd5e1; margin-top:4px;">PIN डालें (डिफ़ॉल्ट: <strong>1234</strong>)</p>
+            <input type="password" id="pinField" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" onkeyup="if(this.value.length===4) unlockApp()">
+            <button onclick="unlockApp()" class="btn-primary" style="background:var(--orange);">🔓 ऐप खोलें</button>
+        </div>
+    </div>
+
+    <!-- RAPIDO स्टाइल लाइव बुकिंग अलर्ट पॉप-अप -->
+    <div id="rapidoAlert">
+        <div class="alert-card">
+            <div class="alert-top">
+                <div style="font-size:0.82rem; font-weight:800;">🚨 नई प्लंबिंग बुकिंग आई है!</div>
+                <h2 id="alWork" style="font-size:1.25rem; margin-top:4px;">नल रिपेयर</h2>
+            </div>
+            <div class="alert-stats">
+                <div><small>कुल कमाई</small><strong id="alAmount">₹129</strong></div>
+                <div><small>अनुमानित दूरी</small><strong id="alDist">2.5 KM</strong></div>
+            </div>
+            <div class="alert-body">
+                <div>👤 <strong>ग्राहक:</strong> <span id="alName">-</span></div>
+                <div>📞 <strong>मोबाइल:</strong> <span id="alPhone">-</span></div>
+                <div>📍 <strong>पता/GPS:</strong> <span id="alArea">-</span></div>
+            </div>
+            <div class="alert-btns">
+                <a id="alCallBtn" href="#" class="action-btn" style="background:#e0f2fe; color:#0369a1; padding:12px;">📞 कॉल करें</a>
+                <a id="alMapBtn" href="#" target="_blank" class="action-btn" style="background:#fef3c7; color:#92400e; padding:12px;">🗺️ लोकेशन देखें</a>
+                <button onclick="acceptBooking()" class="btn-accept">✅ Accept करें & ग्राहक को SMS भेजें</button>
+                <button onclick="document.getElementById('rapidoAlert').style.display='none'" style="grid-column:span 2; background:none; border:none; color:#64748b; font-weight:700; padding:6px;">अभी बंद करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ऐप हेडर (लोगो के साथ) -->
+    <div class="app-header">
+        <div class="header-top">
+            <div class="brand-row">
+                <img src="logo.png" alt="Logo" class="admin-logo" onerror="this.style.display='none'">
+                <div>
+                    <h1 style="font-size:1.06rem; font-weight:900;">🔧 पंकज डायरी & हिसाब</h1>
+                    <span id="todayDateLabel" style="font-size:0.74rem; opacity:0.9;">अयोध्या • लाइव अलर्ट चालू 🟢</span>
+                </div>
+            </div>
+            <div style="display:flex; gap:5px;">
+                <button class="mini-btn" onclick="checkLiveBookings(true)">🔄 अलर्ट</button>
+                <button class="mini-btn" onclick="generatePDFReport()" style="background:#ff6b00; border-color:#fff;">📄 PDF</button>
+            </div>
+        </div>
+
+        <div class="period-tabs">
+            <button class="period-btn active" onclick="setPeriod('today', this)">📅 आज का हिसाब</button>
+            <button class="period-btn" onclick="setPeriod('month', this)">🗓️ इस महीने का</button>
+            <button class="period-btn" onclick="setPeriod('all', this)">📊 कुल</button>
+        </div>
+
+        <div class="summary-grid">
+            <div class="sum-box"><small>कमाई (+)</small><strong id="totalIncome" style="color:#86efac;">₹0</strong></div>
+            <div class="sum-box"><small>खर्च (-)</small><strong id="totalExpense" style="color:#fca5a5;">₹0</strong></div>
+            <div class="sum-box"><small>शुद्ध बचत</small><strong id="netBalance" style="color:#fde047;">₹0</strong></div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- टैब 1: काम और बुकिंग रजिस्टर -->
+        <div id="tab-jobs" class="tab-section active">
+            <div class="card">
+                <h3>➕ नया काम / ग्राहक जोड़ें</h3>
+                <form onsubmit="addJob(event)">
+                    <div class="form-row">
+                        <div>
+                            <label>ग्राहक / होटल का नाम *</label>
+                            <input type="text" id="jobClient" placeholder="जैसे: साकेत होटल" required>
+                        </div>
+                        <div>
+                            <label>मोबाइल नंबर *</label>
+                            <input type="tel" id="jobPhone" placeholder="10 अंकों का नंबर" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label>लोकेशन (कहाँ जाना है) *</label>
+                            <input type="text" id="jobLocation" placeholder="जैसे: नया घाट / राम पथ" required>
+                        </div>
+                        <div>
+                            <label>तय रेट (₹) *</label>
+                            <input type="number" id="jobAmount" placeholder="जैसे: 250" required>
+                        </div>
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label>काम का विवरण *</label>
+                        <input type="text" id="jobWork" placeholder="जैसे: वॉल मिक्सर रिपेयर + स्पिंडल" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="background:var(--orange);">📋 काम की सूची में जोड़ें</button>
+                </form>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterJobs('all', this)">सभी (<span id="countAll">0</span>)</button>
+                <button class="filter-btn" onclick="filterJobs('pending', this)">⏳ बाकी (<span id="countPending">0</span>)</button>
+                <button class="filter-btn" onclick="filterJobs('done', this)">✅ पूरा हुआ (<span id="countDone">0</span>)</button>
+            </div>
+
+            <div id="jobList"></div>
+        </div>
+
+        <!-- टैब 2: पैसे का हिसाब -->
+        <div id="tab-money" class="tab-section">
+            <div class="card">
+                <h3>⚡ 1-टैप तेज़ एंट्री (Quick Entry)</h3>
+                <div class="quick-chips">
+                    <button class="chip chip-in" onclick="quickAdd('income', 'प्लंबिंग काम', 99, 'विज़िट चार्ज')">+ ₹99 विज़िट</button>
+                    <button class="chip chip-in" onclick="quickAdd('income', 'प्लंबिंग काम', 129, 'नल रिपेयर')">+ ₹129 नल</button>
+                    <button class="chip chip-in" onclick="quickAdd('income', 'प्लंबिंग काम', 249, 'मिक्सर/फ्लश')">+ ₹249 मिक्सर</button>
+                    <button class="chip chip-out" onclick="quickAdd('expense', 'पेट्रोल खर्च', 100, 'TVS Sport पेट्रोल')">- ₹100 पेट्रोल</button>
+                    <button class="chip chip-out" onclick="quickAdd('expense', 'सामान खरीद', 150, 'हार्डवेयर सामान')">- ₹150 पार्ट्स</button>
+                </div>
+
+                <h3>💰 कमाई या खर्च लिखें</h3>
+                <form onsubmit="addTransaction(event)">
+                    <div class="form-row">
+                        <div>
+                            <label>प्रकार चुनें *</label>
+                            <select id="txType">
+                                <option value="income">➕ कमाई (+)</option>
+                                <option value="expense">➖ खर्च (-)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>स्रोत / मद *</label>
+                            <select id="txCategory">
+                                <option value="प्लंबिंग काम">🔧 प्लंबिंग काम</option>
+                                <option value="Rapido / Uber राइड">🏍️ Rapido / Uber राइड</option>
+                                <option value="Zomato / डिलीवरी">🍔 Zomato / डिलीवरी</option>
+                                <option value="पेट्रोल खर्च">⛽ पेट्रोल खर्च</option>
+                                <option value="सामान खरीद">🛠️ सामान / पार्ट्स</option>
+                                <option value="अन्य">📌 अन्य</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label>रकम (₹) *</label>
+                            <input type="number" id="txAmount" placeholder="जैसे: 500" required>
+                        </div>
+                        <div>
+                            <label>पेमेंट माध्यम *</label>
+                            <select id="txMode">
+                                <option value="Cash">💵 नकद (Cash)</option>
+                                <option value="UPI">📱 UPI (PhonePe/GPay)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label>तारीख *</label>
+                            <input type="date" id="txDate" required>
+                        </div>
+                        <div>
+                            <label>नोट (विवरण)</label>
+                            <input type="text" id="txNote" placeholder="किससे मिला या कहाँ खर्च">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="background:var(--green);">✅ हिसाब में सेव करें</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>📈 स्रोत के अनुसार रिपोर्ट (<span id="periodLabelText">आज</span>)</h3>
+                <div class="breakdown-grid">
+                    <div class="bd-item">🔧 प्लंबिंग कमाई<strong id="bdPlumbing">₹0</strong></div>
+                    <div class="bd-item">🏍️ बाइक ऐप्स कमाई<strong id="bdBike">₹0</strong></div>
+                    <div class="bd-item">💵 कुल Cash हाथ में<strong id="bdCash">₹0</strong></div>
+                    <div class="bd-item">📱 कुल UPI खाते में<strong id="bdUpi">₹0</strong></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📜 लेन-देन रजिस्टर</h3>
+                <div id="moneyList"></div>
+            </div>
+        </div>
+
+        <!-- टैब 3: PDF रिपोर्ट, बैकअप और सेटिंग्स -->
+        <div id="tab-tools" class="tab-section">
+            <div class="card">
+                <h3>📄 बॉर्डर और लोगो के साथ PDF रिपोर्ट</h3>
+                <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">ऊपर <strong>आज / इस महीने / कुल</strong> चुनकर नीचे बटन दबाएँ—लोगो, वॉटरमार्क और डबल बॉर्डर के साथ A4 PDF बन जाएगी।</p>
+                <button onclick="generatePDFReport()" class="btn-primary" style="background:#0284c7; margin-bottom:10px;">🖨️ PDF रिपोर्ट डाउनलोड / प्रिंट करें</button>
+                <button onclick="shareWhatsAppReport()" class="btn-primary" style="background:var(--wa); margin-bottom:16px;">📲 WhatsApp पर हिसाब भेजें</button>
+
+                <h3>🔐 सुरक्षा और डेटा बैकअप</h3>
+                <div class="form-row">
+                    <div>
+                        <label>नया 4-अंकों का PIN बदलें</label>
+                        <input type="password" id="newPinInput" maxlength="4" inputmode="numeric" placeholder="नया PIN">
+                    </div>
+                    <div style="display:flex; align-items:flex-end;">
+                        <button onclick="changePin()" class="btn-primary">PIN सेव करें</button>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:10px;">
+                    <button onclick="backupJSON()" class="btn-primary" style="background:#334155;">💾 बैकअप सेव</button>
+                    <button onclick="document.getElementById('restoreFile').click()" class="btn-primary" style="background:#475569;">📂 डेटा वापस लाएँ</button>
+                    <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreJSON(event)">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- प्रिंट-रेडी PDF लेआउट (डबल बॉर्डर, लोगो हेडर और वॉटरमार्क के साथ) -->
+    <div id="pdfPrintSheet">
+        <div class="pdf-outer-border">
+            <img src="logo.png" alt="" class="pdf-watermark">
+            <div class="pdf-header">
+                <div style="display:flex; align-items:center; gap:14px;">
+                    <img src="logo.png" alt="Logo" style="width:72px; height:72px; border-radius:50%; border:2.5px solid #0b2545; background:#fff;">
+                    <div>
+                        <h1 style="font-size:20px; color:#0b2545; font-weight:900;">पूर्वांचल पाइपकेयर एंड प्लंबिंग सर्विस</h1>
+                        <p style="font-size:12px; color:#334155; font-weight:700;">प्रो. पंकज यादव (ITI सर्टिफाइड & भारत सरकार MSME रजिस्टर्ड) • अयोध्या</p>
+                        <p style="font-size:11px; color:#0284c7; font-weight:700;">📞 8601513364 | 📧 pankajplumbingexpert@gmail.com</p>
+                    </div>
+                </div>
+                <div style="text-align:right; font-size:11px;">
+                    <strong style="font-size:13px; color:#0b2545;">लेखा-जोखा रिपोर्ट (PDF)</strong><br>
+                    अवधि: <span id="pdfPeriodText">आज</span><br>
+                    प्रिंट तिथि: <span id="pdfPrintDate"></span>
+                </div>
+            </div>
+
+            <div class="pdf-summary">
+                <div><small>कुल कमाई (+)</small><div style="font-size:16px; font-weight:900; color:#16a34a;" id="pdfInc">₹0</div></div>
+                <div><small>कुल खर्च (-)</small><div style="font-size:16px; font-weight:900; color:#dc2626;" id="pdfExp">₹0</div></div>
+                <div><small>शुद्ध बचत (Net Profit)</small><div style="font-size:16px; font-weight:900; color:#0b2545;" id="pdfNet">₹0</div></div>
+            </div>
+
+            <table class="pdf-table">
+                <thead>
+                    <tr>
+                        <th>क्र.</th>
+                        <th>तारीख</th>
+                        <th>मद / श्रेणी</th>
+                        <th>विवरण (नोट)</th>
+                        <th>माध्यम</th>
+                        <th>राशि (₹)</th>
+                    </tr>
+                </thead>
+                <tbody id="pdfTableBody"></tbody>
+            </table>
+
+            <div style="margin-top:35px; display:flex; justify-content:space-between; font-size:12px; color:#334155; position:relative; z-index:1;">
+                <div>अयोध्या धाम व कैंट • 30-मिनट इमरजेंसी सर्विस</div>
+                <div><strong>हस्ताक्षर: पंकज यादव (संचालक)</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- बॉटम नेविगेशन बार -->
+    <div class="bottom-nav">
+        <button class="nav-tab active" onclick="switchTab('jobs', this)"><span>📋</span>काम / बुकिंग</button>
+        <button class="nav-tab" onclick="switchTab('money', this)"><span>💰</span>पैसे का हिसाब</button>
+        <button class="nav-tab" onclick="switchTab('tools', this)"><span>📄</span>PDF & बैकअप</button>
+    </div>
+
+    <script>
+        // आपका असली Google Apps Script Web App URL
+        const LIVE_BRIDGE_URL = "https://script.google.com/macros/s/AKfycbxrCC4LbAyahP6oBO_qwoLFcLilp4psPTWkTS0Aa7IhYw4sKUIgKkM5mDQy2xtjgaYW_g/exec";
+
+        let savedPin = localStorage.getItem('pankaj_app_pin') || '1234';
+        let jobs = JSON.parse(localStorage.getItem('pankaj_jobs')) || [];
+        let transactions = JSON.parse(localStorage.getItem('pankaj_tx')) || [];
+        let currentPeriod = 'today';
+        let currentFilter = 'all';
+        let incomingBooking = null;
+
+        const todayISO = new Date().toISOString().split('T')[0];
+        const currentMonthISO = todayISO.slice(0, 7);
+        document.getElementById('txDate').value = todayISO;
+        document.getElementById('todayDateLabel').innerText = `अयोध्या • ${new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'short' })} • लाइव 🟢`;
+
+        function unlockApp() {
+            if (document.getElementById('pinField').value === savedPin) {
+                document.getElementById('lockScreen').style.display = 'none';
+                checkLiveBookings(false);
+            } else {
+                alert('❌ गलत PIN! कृपया सही 4-अंकों का PIN डालें।');
+                document.getElementById('pinField').value = '';
+            }
+        }
+
+        function changePin() {
+            const np = document.getElementById('newPinInput').value.trim();
+            if (/^\d{4}$/.test(np)) {
+                localStorage.setItem('pankaj_app_pin', np);
+                savedPin = np;
+                document.getElementById('newPinInput').value = '';
+                alert('✅ नया PIN सफलतापूर्वक सेव हो गया!');
+            } else {
+                alert('कृपया केवल 4 अंकों का नंबर डालें।');
+            }
+        }
+
+        function switchTab(t, btn) {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + t).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function setPeriod(p, btn) {
+            currentPeriod = p;
+            document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const labels = { today: 'आज', month: 'इस महीने', all: 'कुल' };
+            document.getElementById('periodLabelText').innerText = labels[p];
+            renderMoney();
+        }
+
+        function playRingtone() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                osc.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.65);
+            } catch (e) {}
+        }
+
+        async function checkLiveBookings(manual) {
+            try {
+                const res = await fetch(LIVE_BRIDGE_URL);
+                const data = await res.json();
+                const newOne = data.find(b => b.status === "NEW");
+                if (newOne) {
+                    incomingBooking = newOne;
+                    document.getElementById('alWork').innerText = newOne.work;
+                    document.getElementById('alAmount').innerText = '₹' + newOne.amount;
+                    document.getElementById('alDist').innerText = newOne.distance || 'अयोध्या';
+                    document.getElementById('alName').innerText = newOne.name;
+                    document.getElementById('alPhone').innerText = newOne.phone;
+                    document.getElementById('alArea').innerText = newOne.area;
+                    document.getElementById('alCallBtn').href = `tel:${newOne.phone}`;
+                    document.getElementById('alMapBtn').href = newOne.lat
+                        ? `https://maps.google.com/?q=${newOne.lat},${newOne.lng}`
+                        : `https://maps.google.com/?q=${encodeURIComponent(newOne.area + ' Ayodhya')}`;
+                    document.getElementById('rapidoAlert').style.display = 'flex';
+                    playRingtone();
+                } else if (manual) {
+                    alert("अभी कोई नई पेंडिंग बुकिंग नहीं है।");
+                }
+            } catch (e) {
+                if (manual) alert("इंटरनेट या सर्वर से जुड़ने में समस्या आ रही है।");
+            }
+        }
+
+        setInterval(() => checkLiveBookings(false), 15000);
+
+        async function acceptBooking() {
+            if (!incomingBooking) return;
+            const b = incomingBooking;
+            const mapLink = b.lat ? `https://maps.google.com/?q=${b.lat},${b.lng}` : '';
+
+            jobs.unshift({
+                id: b.id,
+                client: b.name,
+                phone: b.phone,
+                location: b.area,
+                mapUrl: mapLink,
+                amount: Number(b.amount),
+                work: b.work,
+                status: 'pending',
+                date: new Date().toLocaleDateString('hi-IN')
+            });
+            saveData();
+            renderJobs();
+            document.getElementById('rapidoAlert').style.display = 'none';
+
+            fetch(`${LIVE_BRIDGE_URL}?action=accept&id=${b.id}`).catch(() => {});
+
+            const replyMsg = `नमस्ते *${b.name}* जी 🙏,%0A%0A*पूर्वांचल पाइपकेयर (अयोध्या)* में आपकी बुकिंग *(₹${b.amount} - ${b.work})* स्वीकार कर ली गई है। ✅%0A%0Aमैं *पंकज यादव (ITI सर्टिफाइड प्लंबर)* जल्द ही आपकी लोकेशन पर पहुँच रहा हूँ। किसी भी सहायता के लिए कॉल करें: *8601513364*`;
+            window.open(`https://wa.me/91${b.phone}?text=${replyMsg}`, '_blank');
+        }
+
+        function addJob(e) {
+            e.preventDefault();
+            jobs.unshift({
+                id: Date.now(),
+                client: document.getElementById('jobClient').value.trim(),
+                phone: document.getElementById('jobPhone').value.trim(),
+                location: document.getElementById('jobLocation').value.trim(),
+                amount: Number(document.getElementById('jobAmount').value),
+                work: document.getElementById('jobWork').value.trim(),
+                status: 'pending',
+                date: new Date().toLocaleDateString('hi-IN')
+            });
+            saveData();
+            e.target.reset();
+            renderJobs();
+        }
+
+        function completeJob(id) {
+            const job = jobs.find(j => j.id === id);
+            if (!job) return;
+            const mode = confirm('क्या पेमेंट UPI (PhonePe/GPay) से मिला है?\n\nOK = UPI\nCancel = नकद (Cash)') ? 'UPI' : 'Cash';
+            job.status = 'done';
+            transactions.unshift({
+                id: Date.now(),
+                type: 'income',
+                category: 'प्लंबिंग काम',
+                amount: job.amount,
+                mode: mode,
+                date: todayISO,
+                note: `${job.client} (${job.location}) - ${job.work}`
+            });
+            saveData();
+            renderJobs();
+            renderMoney();
+            alert(`✅ काम पूरा मार्क हो गया और ₹${job.amount} (${mode}) हिसाब में जुड़ गए!`);
+        }
+
+        function deleteJob(id) {
+            if (confirm('क्या इस काम को सूची से हटाना है?')) {
+                jobs = jobs.filter(j => j.id !== id);
+                saveData();
+                renderJobs();
+            }
+        }
+
+        function filterJobs(type, btn) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderJobs();
+        }
+
+        function renderJobs() {
+            const list = document.getElementById('jobList');
+            document.getElementById('countAll').innerText = jobs.length;
+            document.getElementById('countPending').innerText = jobs.filter(j => j.status === 'pending').length;
+            document.getElementById('countDone').innerText = jobs.filter(j => j.status === 'done').length;
+
+            const filtered = jobs.filter(j => currentFilter === 'all' ? true : j.status === currentFilter);
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">कोई काम दर्ज नहीं है।</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(j => `
+                <div class="job-item ${j.status === 'done' ? 'done' : ''}">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                        <strong>${j.client} — ₹${j.amount}</strong>
+                        <span style="font-size:0.75rem; font-weight:800; color:${j.status === 'done' ? 'var(--green)' : 'var(--orange)'};">
+                            ${j.status === 'done' ? '✅ पूरा हुआ' : '⏳ बाकी है'}
+                        </span>
+                    </div>
+                    <small style="color:var(--muted); display:block; line-height:1.5;">
+                        📍 ${j.location}<br>🛠️ ${j.work} (${j.date})
+                    </small>
+                    <div class="job-actions">
+                        <a href="tel:${j.phone}" class="action-btn" style="background:#e0f2fe; color:#0369a1;">📞 कॉल</a>
+                        <a href="https://wa.me/91${j.phone}?text=नमस्ते ${encodeURIComponent(j.client)}, मैं पंकज यादव (पूर्वांचल पाइपकेयर, अयोध्या) से बोल रहा हूँ।" target="_blank" class="action-btn" style="background:#dcfce7; color:#15803d;">💬 WA</a>
+                        ${j.mapUrl ? `<a href="${j.mapUrl}" target="_blank" class="action-btn" style="background:#fef3c7; color:#92400e;">🗺️ मैप</a>` : ''}
+                        ${j.status === 'pending' ? `<button class="action-btn" style="background:var(--green); color:#fff;" onclick="completeJob(${j.id})">✅ पूरा & पैसा</button>` : ''}
+                        <button class="action-btn" style="background:#fee2e2; color:#b91c1c; max-width:38px;" onclick="deleteJob(${j.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function quickAdd(type, category, amount, note) {
+            transactions.unshift({
+                id: Date.now(),
+                type,
+                category,
+                amount,
+                mode: 'Cash',
+                date: todayISO,
+                note
+            });
+            saveData();
+            renderMoney();
+            alert(`${type === 'income' ? '➕ कमाई' : '➖ खर्च'}: ₹${amount} (${note}) आज के हिसाब में जुड़ गया!`);
+        }
+
+        function addTransaction(e) {
+            e.preventDefault();
+            transactions.unshift({
+                id: Date.now(),
+                type: document.getElementById('txType').value,
+                category: document.getElementById('txCategory').value,
+                amount: Number(document.getElementById('txAmount').value),
+                mode: document.getElementById('txMode').value,
+                date: document.getElementById('txDate').value,
+                note: document.getElementById('txNote').value.trim() || '-'
+            });
+            saveData();
+            e.target.reset();
+            document.getElementById('txDate').value = todayISO;
+            renderMoney();
+        }
+
+        function deleteTx(id) {
+            if (confirm('क्या यह एंट्री हटानी है?')) {
+                transactions = transactions.filter(t => t.id !== id);
+                saveData();
+                renderMoney();
+            }
+        }
+
+        function getFilteredTransactions() {
+            return transactions.filter(t => {
+                if (currentPeriod === 'today') return t.date === todayISO;
+                if (currentPeriod === 'month') return t.date.startsWith(currentMonthISO);
+                return true;
+            });
+        }
+
+        function renderMoney() {
+            const filtered = getFilteredTransactions();
+            let inc = 0, exp = 0, plumbingInc = 0, bikeInc = 0, cashNet = 0, upiNet = 0;
+
+            filtered.forEach(t => {
+                if (t.type === 'income') {
+                    inc += t.amount;
+                    if (t.category === 'प्लंबिंग काम') plumbingInc += t.amount;
+                    if (t.category.includes('Rapido') || t.category.includes('Zomato')) bikeInc += t.amount;
+                    if (t.mode === 'UPI') upiNet += t.amount; else cashNet += t.amount;
+                } else {
+                    exp += t.amount;
+                    if (t.mode === 'UPI') upiNet -= t.amount; else cashNet -= t.amount;
+                }
+            });
+
+            document.getElementById('totalIncome').innerText = '₹' + inc;
+            document.getElementById('totalExpense').innerText = '₹' + exp;
+            document.getElementById('netBalance').innerText = '₹' + (inc - exp);
+
+            document.getElementById('bdPlumbing').innerText = '₹' + plumbingInc;
+            document.getElementById('bdBike').innerText = '₹' + bikeInc;
+            document.getElementById('bdCash').innerText = '₹' + cashNet;
+            document.getElementById('bdUpi').innerText = '₹' + upiNet;
+
+            document.getElementById('moneyList').innerHTML = filtered.length === 0
+                ? `<p style="text-align:center; color:#64748b; padding:10px;">इस अवधि में कोई एंट्री नहीं है।</p>`
+                : filtered.map(t => `
+                    <div class="money-item">
+                        <div>
+                            <strong>${t.category} <span class="mode-tag">${t.mode || 'Cash'}</span></strong><br>
+                            <small style="color:var(--muted);">${t.date} • ${t.note}</small>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <strong style="color:${t.type === 'income' ? 'var(--green)' : 'var(--red)'};">
+                                ${t.type === 'income' ? '+' : '-'}₹${t.amount}
+                            </strong>
+                            <button onclick="deleteTx(${t.id})" style="border:none; background:none; color:#94a3b8; cursor:pointer;">✖</button>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        function shareWhatsAppReport() {
+            const label = currentPeriod === 'today' ? `आज (${todayISO})` : (currentPeriod === 'month' ? `इस महीने (${currentMonthISO})` : 'संपूर्ण हिसाब');
+            const msg = `*पूर्वांचल पाइपकेयर — हिसाब रिपोर्ट* 📊%0A` +
+                        `📅 *अवधि:* ${label}%0A` +
+                        `➕ *कुल कमाई:* ${document.getElementById('totalIncome').innerText}%0A` +
+                        `➖ *कुल खर्च:* ${document.getElementById('totalExpense').innerText}%0A` +
+                        `💰 *शुद्ध बचत:* ${document.getElementById('netBalance').innerText}%0A` +
+                        `🔧 *प्लंबिंग:* ${document.getElementById('bdPlumbing').innerText} | 🏍️ *बाइक:* ${document.getElementById('bdBike').innerText}`;
+            window.open(`https://wa.me/918601513364?text=${msg}`, '_blank');
+        }
+
+        // डबल बॉर्डर, लोगो और वॉटरमार्क के साथ PDF रिपोर्ट
+        function generatePDFReport() {
+            const filtered = getFilteredTransactions();
+            const labels = { today: `आज (${todayISO})`, month: `इस महीने (${currentMonthISO})`, all: 'संपूर्ण रिकॉर्ड (All Time)' };
+            document.getElementById('pdfPeriodText').innerText = labels[currentPeriod];
+            document.getElementById('pdfPrintDate').innerText = new Date().toLocaleDateString('hi-IN');
+            document.getElementById('pdfInc').innerText = document.getElementById('totalIncome').innerText;
+            document.getElementById('pdfExp').innerText = document.getElementById('totalExpense').innerText;
+            document.getElementById('pdfNet').innerText = document.getElementById('netBalance').innerText;
+
+            const tbody = document.getElementById('pdfTableBody');
+            tbody.innerHTML = filtered.length === 0
+                ? `<tr><td colspan="6" style="text-align:center;">इस अवधि में कोई लेन-देन दर्ज नहीं है।</td></tr>`
+                : filtered.map((t, idx) => `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${t.date}</td>
+                        <td>${t.category}</td>
+                        <td>${t.note}</td>
+                        <td>${t.mode || 'Cash'}</td>
+                        <td style="font-weight:700; color:${t.type === 'income' ? '#16a34a' : '#dc2626'};">
+                            ${t.type === 'income' ? '+' : '-'}₹${t.amount}
+                        </td>
+                    </tr>
+                `).join('');
+
+            window.print();
+        }
+
+        function backupJSON() {
+            const data = JSON.stringify({ jobs, transactions });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+            a.download = `Pankaj_Backup_${todayISO}.json`;
+            a.click();
+        }
+
+        function restoreJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    if (parsed.jobs && parsed.transactions) {
+                        jobs = parsed.jobs;
+                        transactions = parsed.transactions;
+                        saveData();
+                        renderJobs();
+                        renderMoney();
+                        alert('✅ पुराना डेटा सफलतापूर्वक वापस आ गया!');
+                    }
+                } catch {
+                    alert('❌ अमान्य बैकअप फ़ाइल।');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function saveData() {
+            localStorage.setItem('pankaj_jobs', JSON.stringify(jobs));
+            localStorage.setItem('pankaj_tx', JSON.stringify(transactions));
+        }
+
+        renderJobs();
+        renderMoney();
+    </script>
+</body>
+</html>
