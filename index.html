@@ -13,529 +13,108 @@
             --blue: #134074;
             --sky: #00a8e8;
             --orange: #ff6b00;
-            --orange-glow: rgba(255, 107, 0, 0.35);
             --green: #16a34a;
             --wa: #25D366;
             --gold: #f59e0b;
             --bg: #f4f7fb;
-            --card: #ffffff;
             --text: #0f172a;
             --muted: #475569;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Noto Sans Devanagari', sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-            padding-bottom: 90px;
-            user-select: none;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Devanagari', sans-serif; scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; padding-bottom: 85px; user-select: none; }
         input, select, textarea { user-select: text; }
 
-        /* टॉप टिकर */
-        .ticker-wrap {
-            background: linear-gradient(90deg, #071930, #134074, #071930);
-            color: #fff;
-            overflow: hidden;
-            padding: 8px 0;
-            font-size: 0.85rem;
-            font-weight: 700;
-            border-bottom: 1px solid rgba(255,255,255,0.15);
-        }
+        .ticker-wrap { background: linear-gradient(90deg, #071930, #134074, #071930); color: #fff; overflow: hidden; padding: 8px 0; font-size: 0.85rem; font-weight: 700; }
+        .ticker { display: inline-block; white-space: nowrap; animation: marquee 25s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
 
-        .ticker {
-            display: inline-block;
-            white-space: nowrap;
-            animation: marquee 26s linear infinite;
-        }
+        header { background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
+        .nav-inner { max-width: 1150px; margin: auto; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--orange); background: #fff; }
+        .brand-title h1 { font-size: 1.15rem; font-weight: 900; color: var(--navy); line-height: 1.1; }
+        .brand-title small { font-size: 0.72rem; color: var(--green); font-weight: 700; display: block; }
+        .nav-menu { display: flex; gap: 20px; }
+        .nav-menu a { text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.92rem; }
+        .pulse-call { background: var(--orange); color: #fff; padding: 9px 16px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 0.88rem; animation: pulseBtn 2s infinite; }
+        @keyframes pulseBtn { 0% { box-shadow: 0 0 0 0 rgba(255,107,0,0.6); } 70% { box-shadow: 0 0 0 12px rgba(255,107,0,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,0,0); } }
 
-        @keyframes marquee {
-            0% { transform: translateX(100vw); }
-            100% { transform: translateX(-100%); }
-        }
-
-        /* नेविगेशन */
-        header {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 20px rgba(11, 37, 69, 0.08);
-        }
-
-        .nav-inner {
-            max-width: 1150px;
-            margin: auto;
-            padding: 10px 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .brand-logo {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--orange);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            background: #fff;
-        }
-
-        .brand-title h1 {
-            font-size: 1.15rem;
-            font-weight: 900;
-            color: var(--navy);
-            line-height: 1.1;
-        }
-
-        .brand-title small {
-            font-size: 0.72rem;
-            color: var(--green);
-            font-weight: 700;
-            display: block;
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-menu a {
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 700;
-            font-size: 0.92rem;
-            transition: color 0.3s;
-        }
-
-        .nav-menu a:hover { color: var(--orange); }
-
-        .pulse-call {
-            background: var(--orange);
-            color: white;
-            padding: 9px 16px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 0.88rem;
-            animation: pulseBtn 2s infinite;
-        }
-
-        @keyframes pulseBtn {
-            0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.6); }
-            70% { box-shadow: 0 0 0 12px rgba(255, 107, 0, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
-        }
-
-        /* हीरो सेक्शन */
-        .hero {
-            background: radial-gradient(circle at top right, #1b4965, #0b2545 75%);
-            color: white;
-            padding: 45px 18px 65px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-grid {
-            max-width: 1150px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .mnc-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #7dd3fc;
-            margin-bottom: 14px;
-        }
-
-        .hero h2 {
-            font-size: 2.15rem;
-            font-weight: 900;
-            line-height: 1.25;
-            margin-bottom: 14px;
-        }
-
+        .hero { background: radial-gradient(circle at top right, #1b4965, #0b2545 75%); color: #fff; padding: 42px 18px 65px; }
+        .hero-grid { max-width: 1150px; margin: auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 26px; align-items: center; }
+        .mnc-pill { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; color: #7dd3fc; margin-bottom: 12px; }
+        .hero h2 { font-size: 2.1rem; font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
         .hero h2 span { color: #38bdf8; }
+        .hero p { font-size: 0.98rem; color: #cbd5e1; margin-bottom: 16px; }
+        .offer-banner { background: #fef3c7; color: #78350f; padding: 12px 15px; border-radius: 12px; font-weight: 800; font-size: 0.92rem; margin-bottom: 18px; border-left: 5px solid var(--orange); }
+        .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-main { padding: 13px 22px; border-radius: 12px; font-weight: 800; font-size: 0.95rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-orange { background: var(--orange); color: #fff; }
+        .btn-whatsapp { background: var(--wa); color: #fff; }
 
-        .hero p {
-            font-size: 1rem;
-            color: #cbd5e1;
-            margin-bottom: 20px;
-        }
+        .pro-card { background: rgba(255,255,255,0.09); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22); border-radius: 20px; padding: 20px; }
+        .pro-header { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 12px; margin-bottom: 12px; }
+        .pro-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid #38bdf8; }
+        .pro-list { list-style: none; font-size: 0.86rem; line-height: 1.85; color: #e2e8f0; }
 
-        .offer-banner {
-            background: linear-gradient(90deg, #fef3c7, #fde68a);
-            color: #78350f;
-            padding: 12px 16px;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            margin-bottom: 22px;
-            border-left: 5px solid var(--orange);
-        }
-
-        .hero-cta {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn-main {
-            padding: 13px 22px;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.96rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.25s;
-        }
-
-        .btn-main:hover { transform: translateY(-3px); }
-        .btn-orange { background: var(--orange); color: white; box-shadow: 0 6px 18px rgba(255,107,0,0.4); }
-        .btn-whatsapp { background: var(--wa); color: white; box-shadow: 0 6px 18px rgba(37,211,102,0.35); }
-
-        /* प्रोफ़ाइल कार्ड (पंकज की असली फोटो के साथ) */
-        .pro-card {
-            background: rgba(255, 255, 255, 0.09);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 20px;
-            padding: 22px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
-        }
-
-        .pro-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            border-bottom: 1px solid rgba(255,255,255,0.15);
-            padding-bottom: 14px;
-            margin-bottom: 14px;
-        }
-
-        .pro-photo {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #38bdf8;
-            background: #134074;
-        }
-
-        .pro-list {
-            list-style: none;
-            font-size: 0.88rem;
-        }
-
-        .pro-list li {
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #e2e8f0;
-        }
-
-        /* MNC बैज */
-        .credentials-wrap {
-            max-width: 1150px;
-            margin: -35px auto 35px;
-            padding: 0 18px;
-            position: relative;
-            z-index: 10;
-        }
-
-        .cred-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-        }
-
-        .cred-card {
-            background: white;
-            padding: 18px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
-            border-top: 4px solid var(--sky);
-        }
-
-        .cred-tag {
-            font-size: 0.72rem;
-            font-weight: 800;
-            background: #e0f2fe;
-            color: #0369a1;
-            padding: 3px 9px;
-            border-radius: 50px;
-            display: inline-block;
-            margin-bottom: 6px;
-        }
-
+        .credentials-wrap { max-width: 1150px; margin: -35px auto 35px; padding: 0 18px; position: relative; z-index: 10; }
+        .cred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .cred-card { background: #fff; padding: 18px; border-radius: 16px; box-shadow: 0 8px 24px rgba(11,37,69,0.08); border-top: 4px solid var(--sky); }
+        .cred-tag { font-size: 0.72rem; font-weight: 800; background: #e0f2fe; color: #0369a1; padding: 3px 9px; border-radius: 50px; display: inline-block; margin-bottom: 6px; }
         .cred-card h3 { font-size: 1.02rem; color: var(--navy); margin-bottom: 4px; }
         .cred-card p { font-size: 0.82rem; color: var(--muted); }
 
-        /* सर्टिफिकेट वेरिफिकेशन गैलरी */
-        .section {
-            max-width: 1150px;
-            margin: 45px auto;
-            padding: 0 18px;
-        }
+        .section { max-width: 1150px; margin: 40px auto; padding: 0 18px; }
+        .sec-head { text-align: center; margin-bottom: 24px; }
+        .sec-head h2 { font-size: 1.65rem; font-weight: 900; color: var(--navy); }
+        .sec-head p { font-size: 0.9rem; color: var(--muted); }
 
-        .sec-head {
-            text-align: center;
-            margin-bottom: 24px;
-        }
+        .cert-grid, .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+        .cert-box, .uc-card, .box-white { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .cert-box { text-align: center; }
+        .cert-box img { width: 100%; height: 205px; object-fit: contain; background: #f8fafc; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 10px; cursor: pointer; }
 
-        .sec-head h2 { font-size: 1.7rem; font-weight: 900; color: var(--navy); }
-        .sec-head p { font-size: 0.92rem; color: var(--muted); }
+        .cat-tabs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 18px; }
+        .cat-btn { background: #fff; border: 1.5px solid #cbd5e1; padding: 8px 16px; border-radius: 50px; font-weight: 700; font-size: 0.86rem; white-space: nowrap; cursor: pointer; }
+        .cat-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .cert-box {
-            background: white;
-            border-radius: 16px;
-            padding: 16px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-            text-align: center;
-            border: 1px solid #e2e8f0;
-        }
-
-        .cert-box img {
-            width: 100%;
-            height: 210px;
-            object-fit: contain;
-            background: #f8fafc;
-            border-radius: 10px;
-            border: 1px solid #cbd5e1;
-            margin-bottom: 12px;
-            cursor: pointer;
-            transition: transform 0.25s;
-        }
-
-        .cert-box img:hover { transform: scale(1.03); }
-
-        .cert-box h4 { color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
-        .cert-box span { font-size: 0.8rem; color: var(--green); font-weight: 700; }
-
-        /* Urban Company स्टाइल सर्विस कार्ड + कार्ट */
-        .cat-tabs {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-
-        .cat-btn {
-            background: white;
-            border: 1.5px solid #cbd5e1;
-            padding: 9px 18px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.88rem;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-
-        .cat-btn.active {
-            background: var(--navy);
-            color: white;
-            border-color: var(--navy);
-        }
-
-        .uc-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 16px;
-        }
-
-        .uc-card {
-            background: white;
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .uc-rating { font-size: 0.78rem; font-weight: 800; color: var(--green); margin-bottom: 3px; }
-        .uc-info h4 { font-size: 1.02rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-        .uc-price { font-size: 1.05rem; font-weight: 900; color: var(--navy); }
+        .uc-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .uc-rating { font-size: 0.76rem; font-weight: 800; color: var(--green); }
+        .uc-price { font-size: 1.05rem; font-weight: 900; color: var(--navy); margin: 3px 0; }
         .uc-price del { font-size: 0.82rem; color: #94a3b8; font-weight: 500; margin-left: 5px; }
-        .uc-desc { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+        .uc-desc { font-size: 0.8rem; color: var(--muted); }
+        .add-btn { background: #eff6ff; color: var(--blue); border: 1.5px solid var(--blue); padding: 8px 15px; border-radius: 10px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+        .add-btn.added { background: var(--green); color: #fff; border-color: var(--green); }
 
-        .add-btn {
-            background: #eff6ff;
-            color: var(--blue);
-            border: 1.5px solid var(--blue);
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-weight: 800;
-            font-size: 0.88rem;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .add-btn.added {
-            background: var(--green);
-            color: white;
-            border-color: var(--green);
-        }
-
-        .cart-panel {
-            background: white;
-            border-radius: 18px;
-            padding: 22px;
-            margin-top: 24px;
-            border: 2px solid var(--sky);
-            box-shadow: 0 10px 30px rgba(0, 168, 232, 0.12);
-        }
-
-        .cart-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px dashed #cbd5e1;
-            padding-bottom: 12px;
-            margin-bottom: 12px;
-        }
-
+        .cart-panel { background: #fff; border-radius: 18px; padding: 20px; margin-top: 22px; border: 2px solid var(--sky); }
         .cart-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 0.92rem; }
 
-        /* बुकिंग फॉर्म व संपर्क */
-        .book-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-
-        .box-white {
-            background: white;
-            padding: 24px;
-            border-radius: 18px;
-            box-shadow: 0 6px 24px rgba(0,0,0,0.06);
-        }
-
+        .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
         .f-group { margin-bottom: 12px; }
         .f-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
-        .f-group input {
-            width: 100%;
-            padding: 11px 14px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            outline: none;
-        }
+        .f-group input { width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; }
+        .gps-btn { width: 100%; background: #0284c7; color: #fff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; margin-bottom: 8px; }
+        .wa-submit { width: 100%; background: var(--wa); color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 1.02rem; font-weight: 800; cursor: pointer; }
 
-        .wa-submit {
-            width: 100%;
-            background: var(--wa);
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 12px;
-            font-size: 1.02rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
+        .modal img { max-width: 95%; max-height: 85vh; border-radius: 12px; border: 3px solid #fff; }
 
-        /* इमेज ज़ूम मोडल */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.85);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+        .bottom-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; display: flex; box-shadow: 0 -4px 16px rgba(0,0,0,0.12); z-index: 999; }
+        .bottom-bar a { flex: 1; padding: 14px 8px; text-align: center; text-decoration: none; font-weight: 800; color: #fff; }
 
-        .modal img {
-            max-width: 95%;
-            max-height: 85vh;
-            border-radius: 12px;
-            border: 3px solid white;
-        }
-
-        .bottom-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: white;
-            display: flex;
-            box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
-            z-index: 999;
-        }
-
-        .bottom-bar a {
-            flex: 1;
-            padding: 14px 8px;
-            text-align: center;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 0.96rem;
-            color: white;
-        }
-
-        @media (max-width: 820px) {
-            .hero-grid, .book-grid { grid-template-columns: 1fr; }
-            .nav-menu { display: none; }
-            .hero h2 { font-size: 1.65rem; }
-        }
+        @media (max-width: 820px) { .hero-grid, .book-grid { grid-template-columns: 1fr; } .nav-menu { display: none; } .hero h2 { font-size: 1.65rem; } }
     </style>
 </head>
 <body oncontextmenu="return false;">
 
-    <!-- टॉप टिकर -->
     <div class="ticker-wrap">
-        <div class="ticker">
-            ⚡ अयोध्या धाम व कैंट में 30 मिनट में तेज़ सर्विस • 🏛️ भारत सरकार MSME सर्टिफाइड • 🏢 IGL व Lodha Group अनुभवी • 🔧 Ashirvad Pipes प्रशिक्षित ITI प्लंबर • 📞 कॉल / WhatsApp: 8601513364
-        </div>
+        <div class="ticker">⚡ अयोध्या धाम व कैंट में 30 मिनट में तेज़ सर्विस • 🏛️ भारत सरकार MSME सर्टिफाइड • 🏢 IGL व Lodha Group अनुभवी • 🔧 Ashirvad Pipes प्रशिक्षित ITI प्लंबर • 📞 कॉल / WhatsApp: 8601513364</div>
     </div>
 
-    <!-- नेविगेशन -->
     <header>
         <div class="nav-inner">
             <div class="brand">
-                <!-- लोगो फाइल: logo.png -->
-                <img src="logo.png" alt="पूर्वांचल पाइपकेयर लोगो" class="brand-logo" onerror="this.src='https://via.placeholder.com/60/0b2545/ffffff?text=PP'">
+                <img src="logo.png" alt="Logo" class="brand-logo">
                 <div class="brand-title">
                     <h1>पूर्वांचल पाइपकेयर</h1>
                     <small>✔ MSME & ITI सर्टिफाइड • अयोध्या</small>
@@ -544,233 +123,145 @@
             <nav class="nav-menu">
                 <a href="#certificates">सर्टिफिकेट्स</a>
                 <a href="#services">रेट कार्ड & कार्ट</a>
-                <a href="#booking">बुकिंग करें</a>
+                <a href="#booking">लाइव बुकिंग</a>
             </nav>
             <a href="tel:+918601513364" class="pulse-call">📞 8601513364</a>
         </div>
     </header>
 
-    <!-- हीरो सेक्शन -->
     <section class="hero">
         <div class="hero-grid">
             <div>
                 <div class="mnc-pill">🏆 IGL • Lodha Group • Ashirvad Pipes अनुभवी विशेषज्ञ</div>
                 <h2>अयोध्या में <span>MNC क्वालिटी</span> की प्लंबिंग सर्विस अब आपके दरवाज़े पर</h2>
                 <p>महानगरों के बड़े प्रोजेक्ट्स (IGL गैस/पाइपलाइन व लोढ़ा ग्रुप) का तकनीकी अनुभव अब अयोध्या के घरों, होटलों और होमस्टे के लिए किफ़ायती दामों पर उपलब्ध।</p>
-                
-                <div class="offer-banner">
-                    🔥 स्पेशल ऑफ़र: चेकअप / विज़िट चार्ज मात्र ₹99 — रिपेयरिंग कराने पर ₹99 पूरी तरह FREE!
-                </div>
-
+                <div class="offer-banner">🔥 स्पेशल ऑफ़र: विज़िट चार्ज मात्र ₹99 — रिपेयरिंग कराने पर ₹99 पूरी तरह FREE!</div>
                 <div class="hero-cta">
                     <a href="tel:+918601513364" class="btn-main btn-orange">📞 कॉल: 8601513364</a>
-                    <a href="#services" class="btn-main btn-whatsapp">🛒 रेट चुनें व WhatsApp करें</a>
+                    <a href="#booking" class="btn-main btn-whatsapp">📍 लाइव लोकेशन से बुक करें</a>
                 </div>
             </div>
-
-            <!-- पंकज की असली फोटो व परिचय कार्ड -->
             <div class="pro-card">
                 <div class="pro-header">
-                    <!-- पंकज की फोटो फाइल: pankaj.jpg -->
-                    <img src="pankaj.jpg" alt="पंकज यादव" class="pro-photo" onerror="this.src='https://via.placeholder.com/80/38bdf8/ffffff?text=PY'">
+                    <img src="pankaj.jpg" alt="पंकज यादव" class="pro-photo">
                     <div>
-                        <h3 style="font-size:1.2rem; font-weight:800;">पंकज यादव (Pro.)</h3>
-                        <span style="font-size:0.82rem; color:#7dd3fc;">चीफ़ प्लंबिंग टेक्नीशियन, अयोध्या</span><br>
-                        <small style="font-size:0.75rem; color:#cbd5e1;">📧 pankajplumbingexpert@gmail.com</small>
+                        <h3 style="font-size:1.18rem; font-weight:800;">पंकज यादव (Pro.)</h3>
+                        <span style="font-size:0.8rem; color:#7dd3fc;">चीफ़ प्लंबिंग टेक्नीशियन, अयोध्या</span><br>
+                        <small style="font-size:0.74rem; color:#cbd5e1;">📧 pankajplumbingexpert@gmail.com</small>
                     </div>
                 </div>
                 <ul class="pro-list">
                     <li>✅ <strong>योग्यता:</strong> NCVT / ITI सर्टिफाइड प्लंबर ट्रेड</li>
                     <li>✅ <strong>सरकारी पंजीकरण:</strong> MSME (Udyam) रजिस्टर्ड उद्यम</li>
                     <li>✅ <strong>ब्रांड ट्रेनिंग:</strong> Ashirvad Pipes प्रमाणित इंस्टॉलर</li>
-                    <li>✅ <strong>MNC अनुभव:</strong> IGL (Indraprastha Gas) व Lodha Group प्रोजेक्ट्स</li>
+                    <li>✅ <strong>MNC अनुभव:</strong> IGL व Lodha Group प्रोजेक्ट्स</li>
                     <li>✅ <strong>सीधा संपर्क:</strong> 8601513364 (कॉल व WhatsApp)</li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <!-- MNC व सर्टिफिकेशन बैज -->
     <div class="credentials-wrap">
         <div class="cred-grid">
-            <div class="cred-card">
-                <span class="cred-tag">GOVT. REGISTERED</span>
-                <h3>🏛️ MSME सर्टिफाइड</h3>
-                <p>भारत सरकार के सूक्ष्म, लघु एवं मध्यम उद्यम (Udyam) से पंजीकृत और विश्वसनीय सेवा।</p>
-            </div>
-            <div class="cred-card">
-                <span class="cred-tag">MNC PROJECT EXP.</span>
-                <h3>🏢 IGL व Lodha Group</h3>
-                <p>प्रमुख MNC कंपनियों (IGL व लोढ़ा ग्रुप) के हाई-स्टैंडर्ड पाइपलाइन प्रोजेक्ट्स में काम का अनुभव।</p>
-            </div>
-            <div class="cred-card">
-                <span class="cred-tag">BRAND CERTIFIED</span>
-                <h3>🔧 Ashirvad Pipes ट्रेंड</h3>
-                <p>CPVC, UPVC, SWR और आधुनिक कंसील्ड डायवर्टर फिटिंग की विशेष तकनीकी ट्रेनिंग।</p>
-            </div>
-            <div class="cred-card">
-                <span class="cred-tag">TECHNICAL DEGREE</span>
-                <h3>🎓 ITI सर्टिफाइड प्लंबर</h3>
-                <p>बिना दीवार या टाइल्स को नुकसान पहुँचाए सटीक लीकेज डिटेक्शन व रिपेयरिंग।</p>
-            </div>
+            <div class="cred-card"><span class="cred-tag">GOVT. REGISTERED</span><h3>🏛️ MSME सर्टिफाइड</h3><p>भारत सरकार के सूक्ष्म, लघु एवं मध्यम उद्यम (Udyam) से पंजीकृत और विश्वसनीय सेवा।</p></div>
+            <div class="cred-card"><span class="cred-tag">MNC PROJECT EXP.</span><h3>🏢 IGL व Lodha Group</h3><p>प्रमुख MNC कंपनियों के हाई-स्टैंडर्ड पाइपलाइन प्रोजेक्ट्स में काम का अनुभव।</p></div>
+            <div class="cred-card"><span class="cred-tag">BRAND CERTIFIED</span><h3>🔧 Ashirvad Pipes ट्रेंड</h3><p>CPVC, UPVC, SWR और आधुनिक कंसील्ड डायवर्टर फिटिंग की विशेष ट्रेनिंग।</p></div>
+            <div class="cred-card"><span class="cred-tag">TECHNICAL DEGREE</span><h3>🎓 ITI सर्टिफाइड प्लंबर</h3><p>बिना दीवार या टाइल्स को नुकसान पहुँचाए सटीक लीकेज डिटेक्शन व रिपेयरिंग।</p></div>
         </div>
     </div>
 
-    <!-- सर्टिफिकेट वेरिफिकेशन गैलरी -->
     <section class="section" id="certificates">
         <div class="sec-head">
             <h2>हमारे प्रमाणपत्र और पंजीकरण (Verified Documents)</h2>
-            <p>ग्राहक व होटल संचालक निश्चिंत होकर नीचे दिए गए सर्टिफिकेट्स देख सकते हैं (ज़ूम करने के लिए फोटो पर क्लिक करें)</p>
+            <p>ज़ूम करके देखने के लिए सर्टिफिकेट पर क्लिक करें</p>
         </div>
-
         <div class="cert-grid">
-            <div class="cert-box">
-                <!-- Udyam सर्टिफिकेट फाइल: udyam.jpg -->
-                <img src="udyam.jpg" alt="MSME Udyam Registration Certificate" onclick="zoomImg(this.src)" onerror="this.src='https://via.placeholder.com/400x240/f8fafc/0b2545?text=MSME+Udyam+Certificate+(udyam.jpg)'">
-                <h4>🏛️ भारत सरकार MSME (Udyam) पंजीकरण</h4>
-                <span>✔ Verified Business Registration</span>
-            </div>
-
-            <div class="cert-box">
-                <!-- ITI सर्टिफिकेट फाइल: iti.jpg -->
-                <img src="iti.jpg" alt="ITI Plumbing Trade Certificate" onclick="zoomImg(this.src)" onerror="this.src='https://via.placeholder.com/400x240/f8fafc/0b2545?text=ITI+Plumber+Certificate+(iti.jpg)'">
-                <h4>🎓 ITI प्लंबर ट्रेड सर्टिफिकेट</h4>
-                <span>✔ NCVT / SCVT Qualified Technician</span>
-            </div>
-
-            <div class="cert-box">
-                <!-- लोगो / ब्रांड बैज: logo.png -->
-                <img src="logo.png" alt="Purvanchal PipeCare Brand" onclick="zoomImg(this.src)" onerror="this.src='https://via.placeholder.com/400x240/f8fafc/0b2545?text=Purvanchal+PipeCare'">
-                <h4>🔧 Ashirvad Pipes & MNC प्रोजेक्ट अनुभव</h4>
-                <span>✔ IGL & Lodha Group Work Experience</span>
-            </div>
+            <div class="cert-box"><img src="udyam.jpg" alt="MSME Udyam" onclick="zoomImg(this.src)"><h4>🏛️ भारत सरकार MSME (Udyam) पंजीकरण</h4></div>
+            <div class="cert-box"><img src="iti.jpg" alt="ITI Certificate" onclick="zoomImg(this.src)"><h4>🎓 ITI प्लंबर ट्रेड सर्टिफिकेट</h4></div>
+            <div class="cert-box"><img src="logo.png" alt="Brand" onclick="zoomImg(this.src)"><h4>🔧 Ashirvad Pipes & MNC अनुभव</h4></div>
         </div>
     </section>
 
-    <!-- Urban Company स्टाइल सर्विस और लाइव कार्ट -->
     <section class="section" id="services">
         <div class="sec-head">
             <h2>स्मार्ट रेट कार्ड और लाइव बिल एस्टीमेट</h2>
-            <p>अपनी ज़रूरत की सेवा के सामने <strong>"+ जोड़ें"</strong> दबाएँ और नीचे अपना कुल खर्च देखें</p>
+            <p>अपनी ज़रूरत की सेवा के सामने <strong>"+ जोड़ें"</strong> दबाएँ</p>
         </div>
-
         <div class="cat-tabs">
             <button class="cat-btn active" onclick="filterServices('all', this)">सभी सेवाएँ</button>
             <button class="cat-btn" onclick="filterServices('tap', this)">नल व बाथरूम</button>
             <button class="cat-btn" onclick="filterServices('kitchen', this)">किचन व ब्लॉकेज</button>
             <button class="cat-btn" onclick="filterServices('tank', this)">टंकी, गीज़र व होटल</button>
         </div>
-
         <div class="uc-grid">
             <div class="uc-card" data-cat="tap">
-                <div class="uc-info">
-                    <div class="uc-rating">★ 4.9 • सबसे ज़्यादा बुक किया गया</div>
-                    <h4>नल (Tap / Bib Cock) बदलना या लीकेज</h4>
-                    <div class="uc-price">₹129 <del>₹250</del></div>
-                    <div class="uc-desc">पुराना नल बदलना, स्पिंडल ठीक करना या टपकता नल बंद करना।</div>
-                </div>
+                <div><div class="uc-rating">★ 4.9 • सबसे ज़्यादा बुक</div><h4>नल (Tap / Bib Cock) बदलना या लीकेज</h4><div class="uc-price">₹129 <del>₹250</del></div><div class="uc-desc">नया नल लगाना, स्पिंडल ठीक करना या टपकता नल बंद करना।</div></div>
                 <button class="add-btn" onclick="toggleCart(this, 'नल रिपेयर / बदलना', 129)">+ जोड़ें</button>
             </div>
-
             <div class="uc-card" data-cat="kitchen">
-                <div class="uc-info">
-                    <div class="uc-rating">★ 4.8 • 30 मिनट सर्विस</div>
-                    <h4>किचन सिंक / वॉश बेसिन जाम खोलना</h4>
-                    <div class="uc-price">₹199 <del>₹350</del></div>
-                    <div class="uc-desc">पाइप ब्लॉकेज की सफाई व नया वेस्ट पाइप फिटिंग।</div>
-                </div>
+                <div><div class="uc-rating">★ 4.8 • 30 मिनट सर्विस</div><h4>किचन सिंक / वॉश बेसिन जाम खोलना</h4><div class="uc-price">₹199 <del>₹350</del></div><div class="uc-desc">पाइप ब्लॉकेज की सफाई व नया वेस्ट पाइप फिटिंग।</div></div>
                 <button class="add-btn" onclick="toggleCart(this, 'सिंक / बेसिन जाम खोलना', 199)">+ जोड़ें</button>
             </div>
-
             <div class="uc-card" data-cat="tap">
-                <div class="uc-info">
-                    <div class="uc-rating">★ 4.9 • आधुनिक फिटिंग</div>
-                    <h4>वॉल मिक्सर / डायवर्टर कार्ट्रिज रिपेयर</h4>
-                    <div class="uc-price">₹249 <del>₹450</del></div>
-                    <div class="uc-desc">शावर मिक्सर लीकेज, कार्ट्रिज या हेड बदलना।</div>
-                </div>
+                <div><div class="uc-rating">★ 4.9 • आधुनिक फिटिंग</div><h4>वॉल मिक्सर / डायवर्टर कार्ट्रिज रिपेयर</h4><div class="uc-price">₹249 <del>₹450</del></div><div class="uc-desc">शावर मिक्सर लीकेज, कार्ट्रिज या हेड बदलना।</div></div>
                 <button class="add-btn" onclick="toggleCart(this, 'वॉल मिक्सर / डायवर्टर रिपेयर', 249)">+ जोड़ें</button>
             </div>
-
             <div class="uc-card" data-cat="tap">
-                <div class="uc-info">
-                    <div class="uc-rating">★ 4.8 • कमोड व फ्लश</div>
-                    <h4>फ्लश टैंक (Cistern) व जेट स्प्रे रिपेयर</h4>
-                    <div class="uc-price">₹249 <del>₹400</del></div>
-                    <div class="uc-desc">फ्लश में लगातार पानी बहना या नया हेल्थ फॉसेट लगाना।</div>
-                </div>
+                <div><div class="uc-rating">★ 4.8 • कमोड व फ्लश</div><h4>फ्लश टैंक (Cistern) व जेट स्प्रे रिपेयर</h4><div class="uc-price">₹249 <del>₹400</del></div><div class="uc-desc">फ्लश में लगातार पानी बहना या नया हेल्थ फॉसेट लगाना।</div></div>
                 <button class="add-btn" onclick="toggleCart(this, 'फ्लश टैंक व जेट स्प्रे रिपेयर', 249)">+ जोड़ें</button>
             </div>
-
             <div class="uc-card" data-cat="tank">
-                <div class="uc-info">
-                    <div class="uc-rating">★ 4.9 • हाइजीन क्लीनिंग</div>
-                    <h4>पानी की टंकी सफाई व फ्लोट वॉल्व</h4>
-                    <div class="uc-price">₹349 <del>₹550</del></div>
-                    <div class="uc-desc">ओवरहेड टैंक की पूरी सफाई व ओवरफ्लो वॉल्व सेटिंग।</div>
-                </div>
+                <div><div class="uc-rating">★ 4.9 • हाइजीन क्लीनिंग</div><h4>पानी की टंकी सफाई व फ्लोट वॉल्व</h4><div class="uc-price">₹349 <del>₹550</del></div><div class="uc-desc">ओवरहेड टैंक की पूरी सफाई व ओवरफ्लो वॉल्व सेटिंग।</div></div>
                 <button class="add-btn" onclick="toggleCart(this, 'पानी टंकी सफाई व वॉल्व', 349)">+ जोड़ें</button>
             </div>
-
             <div class="uc-card" data-cat="tank">
-                <div class="uc-info">
-                    <div class="uc-rating">★ 5.0 • होटल व होमस्टे स्पेशल</div>
-                    <h4>होटल मासिक मेंटेनेंस पैक (AMC)</h4>
-                    <div class="uc-price">₹999<small>/माह</small> <del>₹2000</del></div>
-                    <div class="uc-desc">महीने में 4 इमरजेंसी विज़िट तक लेबर चार्ज पूरी तरह FREE।</div>
-                </div>
+                <div><div class="uc-rating">★ 5.0 • होटल स्पेशल</div><h4>होटल मासिक मेंटेनेंस पैक (AMC)</h4><div class="uc-price">₹999<small>/माह</small> <del>₹2000</del></div><div class="uc-desc">महीने में 4 इमरजेंसी विज़िट तक लेबर चार्ज पूरी तरह FREE।</div></div>
                 <button class="add-btn" onclick="toggleCart(this, 'होटल मासिक AMC पैक', 999)">+ जोड़ें</button>
             </div>
         </div>
-
-        <!-- लाइव एस्टीमेट कार्ट -->
         <div class="cart-panel">
-            <div class="cart-header">
-                <h3 style="color:var(--navy); font-size:1.15rem;">🧾 आपका अनुमानित सर्विस बिल</h3>
-                <span style="background:#fef3c7; color:#92400e; padding:4px 10px; border-radius:50px; font-size:0.78rem; font-weight:800;" id="visitBadge">विज़िट चार्ज: ₹99</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="color:var(--navy);">🧾 अनुमानित सर्विस बिल</h3>
+                <span id="visitBadge" style="background:#fef3c7; color:#92400e; padding:4px 10px; border-radius:50px; font-size:0.78rem; font-weight:800;">विज़िट चार्ज: ₹99</span>
             </div>
-            <div id="cartList" style="margin-bottom:12px;">
-                <p style="color:var(--muted); font-size:0.9rem;">अभी कोई काम नहीं चुना गया है (केवल इंस्पेक्शन/चेकअप के लिए ₹99 लागू होगा)।</p>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1.5px solid #e2e8f0; padding-top:12px;">
-                <div>
-                    <small style="color:var(--muted);">कुल अनुमानित लेबर चार्ज:</small>
-                    <div style="font-size:1.4rem; font-weight:900; color:var(--navy);" id="cartTotal">₹99</div>
-                </div>
-                <a href="#booking" class="btn-main btn-whatsapp" style="padding:10px 18px; font-size:0.92rem;">आगे बुकिंग करें ↓</a>
+            <div id="cartList" style="margin-bottom:10px; font-size:0.9rem; color:var(--muted);">कोई काम नहीं चुना गया है (केवल चेकअप के लिए ₹99 लागू)।</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; padding-top:10px;">
+                <div style="font-size:1.35rem; font-weight:900; color:var(--navy);" id="cartTotal">₹99</div>
+                <a href="#booking" class="btn-main btn-whatsapp" style="padding:9px 16px; font-size:0.9rem;">आगे बुकिंग करें ↓</a>
             </div>
         </div>
     </section>
 
-    <!-- बुकिंग सेक्शन -->
     <section class="section" id="booking">
         <div class="book-grid">
             <div class="box-white">
-                <h3 style="color:var(--navy); margin-bottom:14px;">📲 30-मिनट सर्विस बुकिंग (WhatsApp)</h3>
+                <h3 style="color:var(--navy); margin-bottom:14px;">📲 लाइव बुकिंग फॉर्म (तुरंत प्लंबर अलर्ट)</h3>
                 <form onsubmit="bookNow(event)">
                     <div class="f-group">
                         <label>आपका नाम / होटल का नाम *</label>
                         <input type="text" id="bName" placeholder="अपना नाम लिखें" required maxlength="60">
                     </div>
                     <div class="f-group">
-                        <label>मोबाइल नंबर *</label>
+                        <label>मोबाइल नंबर (10 अंक) *</label>
                         <input type="tel" id="bPhone" placeholder="10 अंकों का मोबाइल नंबर" required pattern="[0-9]{10}" maxlength="10">
                     </div>
                     <div class="f-group">
-                        <label>अयोध्या में पता / कॉलोनी *</label>
-                        <input type="text" id="bArea" placeholder="जैसे: राम पथ, नया घाट, नाका, कैंट" required maxlength="100">
+                        <label>आपकी सटीक लोकेशन (GPS) *</label>
+                        <button type="button" class="gps-btn" onclick="getExactLocation()">📍 मेरी सटीक लोकेशन (Current GPS) लें</button>
+                        <input type="text" id="bArea" placeholder="या कॉलोनी / पता लिखें (जैसे: नया घाट, राम पथ)" required maxlength="120">
+                        <small id="gpsStatus" style="color:var(--green); font-weight:700; display:block; margin-top:4px;"></small>
                     </div>
                     <div class="f-group">
-                        <label>चुनी गई सेवा / समस्या *</label>
-                        <input type="text" id="bWork" value="सामान्य इंस्पेक्शन / चेकअप (₹99)" required maxlength="150">
+                        <label>चुनी गई सेवा *</label>
+                        <input type="text" id="bWork" value="सामान्य इंस्पेक्शन / चेकअप" required maxlength="150">
                     </div>
-                    <button type="submit" class="wa-submit">💬 WhatsApp पर बुकिंग कन्फर्म करें (8601513364)</button>
+                    <button type="submit" class="wa-submit" id="submitBtn">🚀 अभी बुकिंग कन्फर्म करें</button>
                 </form>
             </div>
 
             <div class="box-white">
                 <h3 style="color:var(--navy); margin-bottom:12px;">📞 सीधा संपर्क व सेवा विवरण</h3>
-                <ul style="list-style:none; font-size:0.92rem; line-height:1.95; color:var(--text);">
+                <ul style="list-style:none; font-size:0.92rem; line-height:1.95;">
                     <li>📱 <strong>कॉल व WhatsApp:</strong> <a href="tel:+918601513364" style="color:var(--blue); font-weight:800;">+91 86015 13364</a></li>
                     <li>📧 <strong>ईमेल:</strong> <a href="mailto:pankajplumbingexpert@gmail.com" style="color:var(--blue); font-weight:700;">pankajplumbingexpert@gmail.com</a></li>
                     <li>🏛️ <strong>पहचान:</strong> MSME (Udyam) रजिस्टर्ड व ITI प्रमाणित</li>
@@ -781,18 +272,22 @@
         </div>
     </section>
 
-    <!-- ज़ूम इमेज मोडल -->
-    <div class="modal" id="imgModal" onclick="this.style.display='none'">
-        <img id="modalImg" src="" alt="Certificate Zoom">
-    </div>
+    <div class="modal" id="imgModal" onclick="this.style.display='none'"><img id="modalImg" src="" alt="Zoom"></div>
 
-    <!-- मोबाइल बॉटम ऐप बार -->
     <div class="bottom-bar">
         <a href="tel:+918601513364" style="background:var(--orange);">📞 कॉल: 8601513364</a>
-        <a href="https://wa.me/918601513364" target="_blank" style="background:var(--wa);">💬 WhatsApp चैट</a>
+        <a href="#booking" style="background:var(--wa);">📍 लाइव बुकिंग करें</a>
     </div>
 
     <script>
+        const LIVE_BRIDGE_URL = "https://script.google.com/macros/s/AKfycbxrCC4LbAyahP6oBO_qwoLFcLilp4psPTWkTS0Aa7IhYw4sKUIgKkM5mDQy2xtjgaYW_g/exec";
+
+        let cart = [];
+        let totalAmount = 99;
+        let custLat = "";
+        let custLng = "";
+        let calcDistance = "अयोध्या लोकल";
+
         function zoomImg(src) {
             document.getElementById('modalImg').src = src;
             document.getElementById('imgModal').style.display = 'flex';
@@ -801,76 +296,107 @@
         function filterServices(cat, btn) {
             document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            document.querySelectorAll('.uc-card').forEach(card => {
-                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
-            });
+            document.querySelectorAll('.uc-card').forEach(c => c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none');
         }
 
-        let cart = [];
+        function getDistanceKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1);
+        }
+
+        function getExactLocation() {
+            const status = document.getElementById('gpsStatus');
+            if (!navigator.geolocation) { status.innerText = "कृपया पता टाइप करें।"; return; }
+            status.innerText = "⏳ सटीक लोकेशन ली जा रही है...";
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    custLat = pos.coords.latitude.toFixed(6);
+                    custLng = pos.coords.longitude.toFixed(6);
+                    const km = getDistanceKm(26.7922, 82.1998, custLat, custLng);
+                    calcDistance = `${km} KM`;
+                    status.innerText = `✅ सटीक GPS लोकेशन मिल गई! (दूरी: ~${km} KM)`;
+                    const areaBox = document.getElementById('bArea');
+                    if (!areaBox.value) areaBox.value = `GPS लोकेशन (${custLat}, ${custLng})`;
+                },
+                () => {
+                    status.style.color = "#dc2626";
+                    status.innerText = "⚠️ लोकेशन परमिशन बंद है—कृपया ऊपर अपना पता लिख दें।";
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        }
+
         function toggleCart(btn, name, price) {
-            const idx = cart.findIndex(item => item.name === name);
-            if (idx > -1) {
-                cart.splice(idx, 1);
-                btn.classList.remove('added');
-                btn.innerText = '+ जोड़ें';
-            } else {
-                cart.push({ name, price });
-                btn.classList.add('added');
-                btn.innerText = '✔ जुड़ा हुआ';
-            }
-            updateCartUI();
-        }
+            const idx = cart.findIndex(i => i.name === name);
+            if (idx > -1) { cart.splice(idx, 1); btn.classList.remove('added'); btn.innerText = '+ जोड़ें'; }
+            else { cart.push({ name, price }); btn.classList.add('added'); btn.innerText = '✔ जुड़ा हुआ'; }
 
-        function updateCartUI() {
             const list = document.getElementById('cartList');
-            const totalEl = document.getElementById('cartTotal');
             const badge = document.getElementById('visitBadge');
-            const workInput = document.getElementById('bWork');
-
             if (cart.length === 0) {
-                list.innerHTML = '<p style="color:var(--muted); font-size:0.9rem;">अभी कोई काम नहीं चुना गया है (केवल इंस्पेक्शन/चेकअप के लिए ₹99 लागू होगा)।</p>';
-                totalEl.innerText = '₹99';
+                totalAmount = 99;
+                list.innerHTML = 'कोई काम नहीं चुना गया है (केवल चेकअप के लिए ₹99 लागू)।';
+                document.getElementById('cartTotal').innerText = '₹99';
                 badge.innerText = 'विज़िट चार्ज: ₹99';
-                badge.style.background = '#fef3c7';
-                badge.style.color = '#92400e';
-                workInput.value = 'सामान्य इंस्पेक्शन / चेकअप (₹99)';
-                return;
+                badge.style.background = '#fef3c7'; badge.style.color = '#92400e';
+                document.getElementById('bWork').value = 'सामान्य इंस्पेक्शन / चेकअप';
+            } else {
+                totalAmount = cart.reduce((s, i) => s + i.price, 0);
+                list.innerHTML = cart.map(i => `<div class="cart-row"><span>🔧 ${i.name}</span><strong>₹${i.price}</strong></div>`).join('');
+                document.getElementById('cartTotal').innerText = '₹' + totalAmount;
+                badge.innerText = '🎉 ₹99 विज़िट चार्ज FREE (माफ़)';
+                badge.style.background = '#dcfce7'; badge.style.color = '#15803d';
+                document.getElementById('bWork').value = cart.map(i => i.name).join(', ');
             }
-
-            let sum = 0;
-            list.innerHTML = cart.map(item => {
-                sum += item.price;
-                return `<div class="cart-row"><span>🔧 ${item.name}</span><strong>₹${item.price}</strong></div>`;
-            }).join('');
-
-            badge.innerText = '🎉 ₹99 विज़िट चार्ज FREE (माफ़)';
-            badge.style.background = '#dcfce7';
-            badge.style.color = '#15803d';
-            totalEl.innerText = '₹' + sum;
-            workInput.value = cart.map(i => `${i.name} (₹${i.price})`).join(', ') + ` | कुल: ₹${sum}`;
         }
 
-        function cleanText(str) {
-            return str.replace(/[<>]/g, '').trim();
-        }
+        function cleanText(s) { return s.replace(/[<>]/g, '').trim(); }
 
-        function bookNow(e) {
+        async function bookNow(e) {
             e.preventDefault();
-            const pankajNumber = "918601513364";
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "⏳ पंकज जी को लाइव अलर्ट भेजा जा रहा है...";
+            btn.disabled = true;
 
-            const name = cleanText(document.getElementById('bName').value);
-            const phone = cleanText(document.getElementById('bPhone').value);
-            const area = cleanText(document.getElementById('bArea').value);
-            const work = cleanText(document.getElementById('bWork').value);
+            const bookingData = {
+                id: Date.now(),
+                time: new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' }),
+                name: cleanText(document.getElementById('bName').value),
+                phone: cleanText(document.getElementById('bPhone').value),
+                area: cleanText(document.getElementById('bArea').value),
+                work: cleanText(document.getElementById('bWork').value),
+                amount: totalAmount,
+                lat: custLat,
+                lng: custLng,
+                distance: calcDistance
+            };
 
-            const msg = `*नई प्लंबिंग बुकिंग (पूर्वांचल पाइपकेयर, अयोध्या)* 🔧%0A%0A` +
-                        `👤 *ग्राहक/होटल:* ${name}%0A` +
-                        `📞 *मोबाइल:* ${phone}%0A` +
-                        `📍 *पता:* ${area}%0A` +
-                        `🛠️ *चुनी गई सेवा:* ${work}%0A%0A` +
-                        `कृपया 30 मिनट में संपर्क करें।`;
+            try {
+                await fetch(LIVE_BRIDGE_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(bookingData)
+                });
+            } catch (err) {}
 
-            window.open(`https://wa.me/${pankajNumber}?text=${msg}`, '_blank', 'noopener,noreferrer');
+            const mapLink = custLat ? `https://maps.google.com/?q=${custLat},${custLng}` : bookingData.area;
+            const msg = `*नई लाइव प्लंबिंग बुकिंग* 🚨%0A%0A` +
+                        `👤 *ग्राहक:* ${bookingData.name}%0A` +
+                        `📞 *मोबाइल:* ${bookingData.phone}%0A` +
+                        `🛠️ *काम:* ${bookingData.work}%0A` +
+                        `💰 *कमाई:* ₹${bookingData.amount}%0A` +
+                        `📏 *दूरी:* ${bookingData.distance}%0A` +
+                        `📍 *लोकेशन:* ${mapLink}`;
+
+            alert("✅ आपकी बुकिंग पंकज यादव (पूर्वांचल पाइपकेयर) को भेज दी गई है! अब WhatsApp पर कन्फर्मेशन भेजें।");
+            window.open(`https://wa.me/918601513364?text=${msg}`, '_blank', 'noopener,noreferrer');
+            btn.innerText = "✅ बुकिंग भेजी जा चुकी है";
         }
     </script>
 </body>
