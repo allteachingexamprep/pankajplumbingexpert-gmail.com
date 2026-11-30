@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0b2545">
+    <title>डिजिटल बिल रसीद | पूर्वांचल पाइपकेयर, अयोध्या</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0b2545;
+            --blue: #134074;
+            --sky: #00a8e8;
+            --orange: #ff6b00;
+            --green: #16a34a;
+            --wa: #25D366;
+            --bg: #f1f5f9;
+            --text: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 40px;
+        }
+
+        /* ऊपरी कंट्रोल बार (स्क्रीन पर दिखेगा, प्रिंट/PDF में छिप जाएगा) */
+        .top-bar {
+            background: linear-gradient(135deg, var(--navy), #0077b6);
+            color: #fff;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 16px rgba(11, 37, 69, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-bar h1 {
+            font-size: 1.1rem;
+            font-weight: 900;
+        }
+
+        .top-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-top {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .main-wrap {
+            max-width: 820px;
+            margin: 20px auto;
+            padding: 0 14px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* बिल बनाने का फॉर्म कार्ड */
+        .form-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            border-top: 4px solid var(--orange);
+        }
+
+        .form-card h2 {
+            font-size: 1.15rem;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .f-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--sky);
+            background: #fff;
+        }
+
+        .item-add-box {
+            background: #f8fafc;
+            border: 1.5px dashed #94a3b8;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .quick-work-chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .q-chip {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-add-item {
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* लाइव रसीद प्रीव्यू (डबल बॉर्डर + लोगो वॉटरमार्क) */
+        .receipt-outer {
+            background: #fff;
+            padding: 12px;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(11, 37, 69, 0.1);
+        }
+
+        .receipt-border {
+            border: 5px double var(--navy);
+            border-radius: 8px;
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .receipt-watermark {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 260px;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .receipt-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .r-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2.5px solid var(--orange);
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .r-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .r-logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid var(--navy);
+            background: #fff;
+        }
+
+        .r-brand h2 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .r-meta-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        table.bill-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+
+        table.bill-table th, table.bill-table td {
+            border: 1px solid var(--navy);
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        table.bill-table th {
+            background: var(--navy);
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .total-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ecfdf5;
+            border: 2px solid var(--green);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+        }
+
+        .total-box strong {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #15803d;
+        }
+
+        .r-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-top: 1px dashed #94a3b8;
+            padding-top: 14px;
+            font-size: 0.82rem;
+            color: var(--muted);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn-pdf {
+            background: var(--orange);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .btn-wa-send {
+            background: var(--wa);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        @media (max-width: 640px) {
+            .grid-2, .r-meta-box, .action-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* प्रिंट / PDF मोड में केवल डबल-बॉर्डर रसीद प्रिंट होगी */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .main-wrap {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .receipt-outer {
+                box-shadow: none;
+                padding: 4px;
+            }
+            .receipt-border {
+                min-height: 95vh;
+            }
+            table.bill-table th {
+                background: #0b2545 !important;
+                color: #fff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .total-box {
+                background: #ecfdf5 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ऊपरी बार -->
+    <div class="top-bar no-print">
+        <div>
+            <h1>🧾 डिजिटल PDF बिल रसीद</h1>
+            <small style="opacity:0.88;">पूर्वांचल पाइपकेयर • अयोध्या</small>
+        </div>
+        <div class="top-btns">
+            <a href="admin.html" class="btn-top" style="background:rgba(255,255,255,0.2);">📋 डैशबोर्ड</a>
+            <button class="btn-top" style="background:#ff6b00;" onclick="window.print()">📄 PDF सेव करें</button>
+        </div>
+    </div>
+
+    <div class="main-wrap">
+
+        <!-- बिल विवरण भरने का फॉर्म -->
+        <div class="form-card no-print">
+            <h2>✍️ ग्राहक व काम का विवरण भरें</h2>
+
+            <div class="grid-2">
+                <div>
+                    <label>ग्राहक / होटल का नाम *</label>
+                    <input type="text" id="inCustName" placeholder="जैसे: राजेश शर्मा / राम पैलेस" oninput="syncReceipt()">
+                </div>
+                <div>
+                    <label>ग्राहक का मोबाइल नंबर</label>
+                    <input type="tel" id="inCustPhone" placeholder="10 अंकों का नंबर" oninput="syncReceipt()">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label>पता / क्षेत्र (अयोध्या)</label>
+                    <input type="text" id="inCustAddr" placeholder="जैसे: नया घाट, राम पथ, अयोध्या" oninput="syncReceipt()">
+                </div>
+                <div>
+                    <label>पेमेंट स्थिति व माध्यम</label>
+                    <select id="inPayMode" onchange="syncReceipt()">
+                        <option value="भुगतान प्राप्त (Cash / नकद)">✅ भुगतान प्राप्त (Cash / नकद)</option>
+                        <option value="भुगतान प्राप्त (UPI / PhonePe / GPay)">✅ भुगतान प्राप्त (UPI / PhonePe / GPay)</option>
+                        <option value="बकाया / होटल क्रेडिट">⏳ बकाया / होटल क्रेडिट</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- काम / आइटम जोड़ने का बॉक्स -->
+            <div class="item-add-box">
+                <label>त्वरित काम चुनें (1-क्लिक):</label>
+                <div class="quick-work-chips">
+                    <button type="button" class="q-chip" onclick="fillPreset('नल रिपेयर / बदलना (लेबर)', 129)">नल बदलना ₹129</button>
+                    <button type="button" class="q-chip" onclick="fillPreset('सिंक / बेसिन जाम खोलना', 199)">सिंक जाम ₹199</button>
+                    <button type="button" class="q-chip" onclick="fillPreset('वॉल मिक्सर / फ्लश रिपेयर', 249)">मिक्सर/फ्लश ₹249</button>
+                    <button type="button" class="q-chip" onclick="fillPreset('पानी टंकी सफाई व वॉल्व', 349)">टंकी सफाई ₹349</button>
+                    <button type="button" class="q-chip" onclick="fillPreset('होटल मासिक AMC पैक', 999)">होटल AMC ₹999</button>
+                </div>
+
+                <div class="grid-2" style="margin-bottom:8px;">
+                    <div>
+                        <label>काम या पार्ट्स का नाम</label>
+                        <input type="text" id="itemName" placeholder="जैसे: वॉल मिक्सर रिपेयर या Ashirvad वॉल्व">
+                    </div>
+                    <div>
+                        <label>राशि (₹)</label>
+                        <input type="number" id="itemRate" placeholder="जैसे: 250">
+                    </div>
+                </div>
+                <button type="button" class="btn-add-item" onclick="addBillItem()">➕ बिल में आइटम जोड़ें</button>
+            </div>
+        </div>
+
+        <!-- डबल-बॉर्डर व लोगो वाली डिजिटल बिल रसीद -->
+        <div class="receipt-outer">
+            <div class="receipt-border">
+                <img src="logo.png" alt="" class="receipt-watermark" onerror="this.style.display='none'">
+
+                <div class="receipt-content">
+                    <div class="r-header">
+                        <div class="r-brand">
+                            <img src="logo.png" alt="Logo" class="r-logo" onerror="this.style.display='none'">
+                            <div>
+                                <h2>पूर्वांचल पाइपकेयर एंड प्लंबिंग सर्विस</h2>
+                                <div style="font-size:0.84rem; font-weight:700; color:#334155;">
+                                    प्रो. पंकज यादव • ITI सर्टिफाइड व भारत सरकार MSME रजिस्टर्ड
+                                </div>
+                                <div style="font-size:0.78rem; color:#0284c7; font-weight:700;">
+                                    📞 8601513364 | 📧 pankajplumbingexpert@gmail.com | 📍 अयोध्या, उ.प्र.
+                                </div>
+                            </div>
+                        </div>
+                        <div style="text-align:right; font-size:0.82rem;">
+                            <div style="background:#0b2545; color:#fff; padding:4px 10px; border-radius:6px; font-weight:800; display:inline-block; margin-bottom:4px;">
+                                सेवा बिल रसीद
+                            </div>
+                            <div><strong>बिल नं.:</strong> <span id="rBillNo">PPC-101</span></div>
+                            <div><strong>दिनांक:</strong> <span id="rDate"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="r-meta-box">
+                        <div>
+                            <strong>ग्राहक का विवरण:</strong><br>
+                            नाम: <strong id="rCustName">ग्राहक जी</strong><br>
+                            मोबाइल: <span id="rCustPhone">-</span><br>
+                            पता: <span id="rCustAddr">अयोध्या</span>
+                        </div>
+                        <div>
+                            <strong>सेवा व भुगतान विवरण:</strong><br>
+                            तकनीशियन: <strong>पंकज यादव</strong> (Ashirvad / IGL / Lodha अनुभवी)<br>
+                            स्थिति: <strong id="rPayMode" style="color:#15803d;">भुगतान प्राप्त (Cash / नकद)</strong><br>
+                            सेवा क्षेत्र: अयोध्या धाम, नया घाट, साकेतपुरी, कैंट
+                        </div>
+                    </div>
+
+                    <table class="bill-table">
+                        <thead>
+                            <tr>
+                                <th style="width:45px;">क्र.</th>
+                                <th>काम / स्पेयर पार्ट्स का विवरण</th>
+                                <th style="width:110px; text-align:right;">राशि (₹)</th>
+                                <th class="no-print" style="width:45px; text-align:center;">हटाएँ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rItemsBody"></tbody>
+                    </table>
+
+                    <div class="total-box">
+                        <div>
+                            <div style="font-size:0.95rem; font-weight:800; color:#0f172a;">कुल देय / प्राप्त राशि (Grand Total)</div>
+                            <small style="color:#475569;">विज़िट चार्ज (₹99) काम कराने पर माफ़</small>
+                        </div>
+                        <strong id="rGrandTotal">₹0</strong>
+                    </div>
+
+                    <div class="r-footer">
+                        <div>
+                            <strong>धन्यवाद!</strong> पुनः सेवा का अवसर दें।<br>
+                            <small>यह एक डिजिटल सेवा रसीद है • पूर्वांचल पाइपकेयर, अयोध्या</small>
+                        </div>
+                        <div style="text-align:right; color:#0f172a;">
+                            <strong>हस्ताक्षर: पंकज यादव</strong><br>
+                            <small>संचालक • 8601513364</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- नीचे प्रिंट / PDF और WhatsApp शेयर बटन -->
+        <div class="action-bar no-print">
+            <button class="btn-pdf" onclick="window.print()">🖨️ PDF डाउनलोड / प्रिंट करें</button>
+            <button class="btn-wa-send" onclick="sendBillWhatsApp()">💬 ग्राहक को WhatsApp पर बिल भेजें</button>
+        </div>
+
+    </div>
+
+    <script>
+        const todayStr = new Date().toLocaleDateString('hi-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        document.getElementById('rDate').innerText = todayStr;
+        document.getElementById('rBillNo').innerText = 'PPC-' + String(Date.now()).slice(-4);
+
+        let billItems = [
+            { name: 'नल रिपेयर / बदलना (लेबर चार्ज)', rate: 129 }
+        ];
+
+        function fillPreset(name, rate) {
+            document.getElementById('itemName').value = name;
+            document.getElementById('itemRate').value = rate;
+        }
+
+        function addBillItem() {
+            const name = document.getElementById('itemName').value.trim();
+            const rate = Number(document.getElementById('itemRate').value);
+            if (!name || !rate || rate <= 0) {
+                alert('कृपया काम का नाम और सही राशि (₹) डालें।');
+                return;
+            }
+            billItems.push({ name, rate });
+            document.getElementById('itemName').value = '';
+            document.getElementById('itemRate').value = '';
+            renderBillTable();
+        }
+
+        function removeBillItem(index) {
+            billItems.splice(index, 1);
+            renderBillTable();
+        }
+
+        function renderBillTable() {
+            const tbody = document.getElementById('rItemsBody');
+            let sum = 0;
+
+            if (billItems.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b;">ऊपर से काम या पार्ट्स जोड़ें।</td></tr>`;
+                document.getElementById('rGrandTotal').innerText = '₹0';
+                return;
+            }
+
+            tbody.innerHTML = billItems.map((item, idx) => {
+                sum += item.rate;
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${item.name}</td>
+                        <td style="text-align:right; font-weight:700;">₹${item.rate}</td>
+                        <td class="no-print" style="text-align:center;">
+                            <button onclick="removeBillItem(${idx})" style="border:none; background:#fee2e2; color:#b91c1c; border-radius:6px; padding:2px 7px; cursor:pointer; font-weight:800;">✖</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('rGrandTotal').innerText = '₹' + sum;
+        }
+
+        function syncReceipt() {
+            document.getElementById('rCustName').innerText = document.getElementById('inCustName').value.trim() || 'ग्राहक जी';
+            document.getElementById('rCustPhone').innerText = document.getElementById('inCustPhone').value.trim() || '-';
+            document.getElementById('rCustAddr').innerText = document.getElementById('inCustAddr').value.trim() || 'अयोध्या';
+            const paySelect = document.getElementById('inPayMode');
+            const rPay = document.getElementById('rPayMode');
+            rPay.innerText = paySelect.value;
+            rPay.style.color = paySelect.value.includes('बकाया') ? '#dc2626' : '#15803d';
+        }
+
+        function sendBillWhatsApp() {
+            const custName = document.getElementById('inCustName').value.trim() || 'ग्राहक जी';
+            const custPhone = document.getElementById('inCustPhone').value.trim().replace(/\D/g, '');
+            const billNo = document.getElementById('rBillNo').innerText;
+            const totalText = document.getElementById('rGrandTotal').innerText;
+            const payStatus = document.getElementById('inPayMode').value;
+
+            const itemsLines = billItems.map((it, i) => `${i + 1}. ${it.name} — ₹${it.rate}`).join('%0A');
+
+            const text = `*पूर्वांचल पाइपकेयर — डिजिटल बिल रसीद* 🧾%0A` +
+                         `बिल नं.: *${billNo}* | दिनांक: ${todayStr}%0A` +
+                         `ग्राहक: *${custName}*%0A%0A` +
+                         `*किए गए कार्य / विवरण:*%0A${itemsLines}%0A%0A` +
+                         `💰 *कुल राशि:* *${totalText}*%0A` +
+                         `📌 *स्थिति:* ${payStatus}%0A%0A` +
+                         `सेवा के लिए धन्यवाद!%0A*पंकज यादव (ITI & MSME प्रमाणित)*%0A📞 8601513364 | अयोध्या`;
+
+            const targetPhone = custPhone.length === 10 ? `91${custPhone}` : '';
+            const url = targetPhone
+                ? `https://wa.me/${targetPhone}?text=${text}`
+                : `https://wa.me/?text=${text}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        renderBillTable();
+    </script>
+</body>
+</html>
