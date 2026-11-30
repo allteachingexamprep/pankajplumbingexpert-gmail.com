@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b2545">
+    <title>लाइव बुकिंग अलर्ट | पूर्वांचल पाइपकेयर, अयोध्या</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0b2545;
+            --blue: #134074;
+            --sky: #0284c7;
+            --orange: #ff6b00;
+            --green: #16a34a;
+            --wa: #25D366;
+            --bg: #f1f5f9;
+            --text: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 40px;
+        }
+
+        .top-header {
+            background: linear-gradient(135deg, var(--navy), #0077b6);
+            color: #fff;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 16px rgba(11, 37, 69, 0.22);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--orange);
+            background: #fff;
+        }
+
+        .brand-box h1 {
+            font-size: 1.05rem;
+            font-weight: 900;
+        }
+
+        .brand-box small {
+            font-size: 0.74rem;
+            color: #bae6fd;
+            display: block;
+        }
+
+        .hdr-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hdr {
+            border: none;
+            color: #fff;
+            padding: 7px 12px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .wrap {
+            max-width: 560px;
+            margin: 16px auto;
+            padding: 0 14px;
+        }
+
+        .status-strip {
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84rem;
+        }
+
+        .dot-live {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            background: var(--green);
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        /* RAPIDO स्टाइल अलर्ट कार्ड */
+        .rapido-card {
+            background: #fff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(11, 37, 69, 0.14);
+            border: 2.5px solid var(--orange);
+            margin-bottom: 16px;
+        }
+
+        .card-banner {
+            background: linear-gradient(90deg, var(--orange), #ea580c);
+            color: #fff;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .card-banner span {
+            font-size: 0.78rem;
+            font-weight: 800;
+            background: rgba(0, 0, 0, 0.18);
+            padding: 2px 10px;
+            border-radius: 50px;
+        }
+
+        .card-banner h2 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-top: 6px;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--navy);
+            color: #fff;
+            text-align: center;
+            padding: 12px;
+        }
+
+        .metrics-row div small {
+            font-size: 0.74rem;
+            color: #cbd5e1;
+            display: block;
+        }
+
+        .metrics-row div strong {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fde047;
+        }
+
+        .card-details {
+            padding: 16px;
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+
+        .detail-row {
+            padding: 6px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .card-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 0 16px 16px;
+        }
+
+        .ctrl-btn {
+            text-align: center;
+            padding: 11px 8px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-accept-main {
+            grid-column: span 2;
+            background: var(--green);
+            color: #fff;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 1.02rem;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
+        }
+
+        .empty-box {
+            background: #fff;
+            border-radius: 18px;
+            padding: 28px 18px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            margin-bottom: 16px;
+        }
+
+        .manual-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .manual-box h3 {
+            font-size: 0.96rem;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .m-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            background: #f8fafc;
+        }
+
+        @media (max-width: 520px) {
+            .m-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="brand-box">
+            <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+            <div>
+                <h1>🚨 पंकज लाइव बुकिंग अलर्ट</h1>
+                <small>पूर्वांचल पाइपकेयर • अयोध्या (8601513364)</small>
+            </div>
+        </div>
+        <div class="hdr-actions">
+            <button class="btn-hdr" style="background:var(--orange);" onclick="loadBookings(true)">🔄 अभी चेक करें</button>
+            <a href="admin.html" class="btn-hdr" style="background:rgba(255,255,255,0.2);">📊 हिसाब</a>
+            <a href="invoice.html" class="btn-hdr" style="background:var(--green);">🧾 बिल</a>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="status-strip">
+            <div><span class="dot-live"></span><strong>ऑटो-अलर्ट:</strong> हर 12 सेकंड में जाँच</div>
+            <small id="lastSyncTime" style="color:var(--muted);">तैयार</small>
+        </div>
+
+        <!-- यहाँ नई बुकिंग का कार्ड दिखेगा -->
+        <div id="alertContainer">
+            <div class="empty-box">
+                <div style="font-size:2rem; margin-bottom:6px;">🔔</div>
+                <h3 style="color:var(--navy); margin-bottom:4px;">नई बुकिंग का इंतज़ार है</h3>
+                <p style="font-size:0.86rem; color:var(--muted);">
+                    जैसे ही ग्राहक वेबसाइट से लोकेशन के साथ बुकिंग करेगा, यहाँ दूरी (KM), कमाई (₹), मैप लोकेशन, कॉल और Accept बटन दिख जाएगा।
+                </p>
+            </div>
+        </div>
+
+        <!-- यदि Sheet में अभी एंट्री नहीं दिख रही तो यहाँ से तुरंत टेस्ट/मैन्युअल कार्ड बना सकते हैं -->
+        <div class="manual-box">
+            <h3>🧪 तुरंत टेस्ट / मैन्युअल अलर्ट कार्ड बनाएँ</h3>
+            <div class="m-grid">
+                <input type="text" id="tName" placeholder="ग्राहक का नाम (जैसे: अमित)">
+                <input type="tel" id="tPhone" placeholder="मोबाइल (10 अंक)">
+                <input type="text" id="tArea" placeholder="पता / लोकेशन (जैसे: नया घाट)">
+                <input type="number" id="tAmt" placeholder="कमाई ₹ (जैसे: 249)">
+            </div>
+            <input type="text" id="tWork" placeholder="काम (जैसे: वॉल मिक्सर रिपेयर)" style="margin-bottom:10px;">
+            <button onclick="showManualTestCard()" class="btn-hdr" style="background:var(--navy); width:100%; padding:11px;">⚡ अलर्ट कार्ड स्क्रीन पर खोलें</button>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_EXEC_URL = "https://script.google.com/macros/s/AKfycbwYLdSlxbExStttV0n5_IWV6ebUF6TdBEfIDBtDASegWb-bRroAxAKGoLqTELCR35jc1w/exec";
+        let activeBooking = null;
+
+        function playAlertBeep() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(784, ctx.currentTime);
+                osc.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.55);
+            } catch (e) {}
+        }
+
+        function renderBookingCard(b) {
+            activeBooking = b;
+            const mapLink = (b.lat && b.lng)
+                ? `https://maps.google.com/?q=${b.lat},${b.lng}`
+                : `https://maps.google.com/?q=${encodeURIComponent((b.area || 'Ayodhya') + ', Ayodhya')}`;
+
+            const gpsText = (b.lat && b.lng)
+                ? `${b.area || 'GPS'} (${b.lat}, ${b.lng})`
+                : (b.area || 'अयोध्या');
+
+            document.getElementById('alertContainer').innerHTML = `
+                <div class="rapido-card">
+                    <div class="card-banner">
+                        <span>🚨 नई बुकिंग रिक्वेस्ट</span>
+                        <h2>${b.work || 'प्लंबिंग सेवा'}</h2>
+                    </div>
+                    <div class="metrics-row">
+                        <div><small>आपको मिलेंगे</small><strong>₹${b.amount || 0}</strong></div>
+                        <div><small>अनुमानित दूरी</small><strong>${b.distance || 'अयोध्या'}</strong></div>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-row">👤 <strong>ग्राहक:</strong> ${b.name || 'ग्राहक जी'}</div>
+                        <div class="detail-row">📞 <strong>मोबाइल:</strong> ${b.phone || '-'}</div>
+                        <div class="detail-row">📍 <strong>ग्राहक की लोकेशन:</strong> ${gpsText}</div>
+                        <div class="detail-row">🕒 <strong>समय:</strong> ${b.time || new Date().toLocaleTimeString('hi-IN')}</div>
+                    </div>
+                    <div class="card-controls">
+                        <a href="tel:${b.phone || '8601513364'}" class="ctrl-btn" style="background:#e0f2fe; color:#0369a1;">📞 कॉल करें</a>
+                        <a href="${mapLink}" target="_blank" rel="noopener" class="ctrl-btn" style="background:#fef3c7; color:#92400e;">🗺️ मैप लोकेशन</a>
+                        <button onclick="acceptAndSendWA()" class="btn-accept-main">✅ Accept करें व ग्राहक को WhatsApp SMS भेजें</button>
+                    </div>
+                </div>
+            `;
+            playAlertBeep();
+        }
+
+        async function loadBookings(isManualClick) {
+            const syncEl = document.getElementById('lastSyncTime');
+            try {
+                const res = await fetch(SCRIPT_EXEC_URL, { cache: "no-store" });
+                const list = await res.json();
+                syncEl.innerText = "अपडेट: " + new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+                if (Array.isArray(list)) {
+                    const latestNew = [...list].reverse().find(item => String(item.status).toUpperCase() === "NEW");
+                    if (latestNew) {
+                        renderBookingCard(latestNew);
+                    } else if (isManualClick) {
+                        alert("अभी शीट में कोई 'NEW' पेंडिंग बुकिंग नहीं है। आप नीचे से तुरंत टेस्ट कार्ड भी खोल सकते हैं।");
+                    }
+                }
+            } catch (err) {
+                syncEl.innerText = "शीट कनेक्शन प्रतीक्षारत";
+                if (isManualClick) {
+                    alert("Google Sheet/Script से सीधा डेटा नहीं आ पाया। आप नीचे दिए '⚡ अलर्ट कार्ड स्क्रीन पर खोलें' से तुरंत टेस्ट और WhatsApp मैसेज भेज सकते हैं।");
+                }
+            }
+        }
+
+        function showManualTestCard() {
+            const b = {
+                id: Date.now(),
+                time: new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' }),
+                name: document.getElementById('tName').value.trim() || 'अमित यादव',
+                phone: document.getElementById('tPhone').value.trim() || '8601513364',
+                area: document.getElementById('tArea').value.trim() || 'नया घाट, अयोध्या',
+                work: document.getElementById('tWork').value.trim() || 'नल व वॉल मिक्सर रिपेयर',
+                amount: document.getElementById('tAmt').value.trim() || '249',
+                distance: '3.2 KM',
+                lat: '',
+                lng: ''
+            };
+            renderBookingCard(b);
+        }
+
+        function acceptAndSendWA() {
+            if (!activeBooking) return;
+            const b = activeBooking;
+            const cleanPhone = String(b.phone || '').replace(/\D/g, '');
+
+            if (b.id && SCRIPT_EXEC_URL) {
+                fetch(`${SCRIPT_EXEC_URL}?action=accept&id=${encodeURIComponent(b.id)}`, { mode: "no-cors" }).catch(() => {});
+            }
+
+            const msg = `नमस्ते *${b.name || 'ग्राहक जी'}* जी 🙏,%0A%0A` +
+                        `*पूर्वांचल पाइपकेयर (अयोध्या)* में आपकी बुकिंग *(₹${b.amount || 0} - ${b.work || 'प्लंबिंग सेवा'})* स्वीकार कर ली गई है। ✅%0A%0A` +
+                        `जल्द ही आपकी समस्या हल कर दी जाएगी — मैं *पंकज यादव (ITI & MSME प्रमाणित प्लंबर)* आपकी लोकेशन पर पहुँच रहा हूँ।%0A` +
+                        `संपर्क: *8601513364*`;
+
+            const waUrl = cleanPhone.length >= 10
+                ? `https://wa.me/91${cleanPhone.slice(-10)}?text=${msg}`
+                : `https://wa.me/?text=${msg}`;
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        loadBookings(false);
+        setInterval(() => loadBookings(false), 12000);
+    </script>
+</body>
+</html>
